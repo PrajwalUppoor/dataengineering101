@@ -132,6 +132,38 @@ export function Stat({ label, value, tone }: { label: string; value: ReactNode; 
   )
 }
 
+/** [source document number, verbatim text]. Collected per file and checked by tests/viz-notes.test.ts. */
+export type DocQuote = readonly [number, string]
+
+export function DocNote({ q, pre }: { q: DocQuote; pre?: string }) {
+  return (
+    <p className="mt-4 flex flex-wrap items-baseline gap-x-2 rounded-xl bg-p5/20 px-4 py-2.5 text-[0.95rem]">
+      <span>
+        {pre && <b className="mr-1">{pre}</b>}
+        {q[1]}
+      </span>
+      <span className="text-xs text-muted">From lesson {q[0]} notes</span>
+    </p>
+  )
+}
+
+/** Simple play/pause clock for timeline simulations. */
+export function useTicker(running: boolean, ms: number, onTick: () => void) {
+  useEffect(() => {
+    if (!running) return
+    const t = setInterval(onTick, ms)
+    return () => clearInterval(t)
+  }, [running, ms, onTick])
+}
+
+export function Pill({ children, color = 'var(--color-ink)', className = '' }: { children: ReactNode; color?: string; className?: string }) {
+  return (
+    <span className={`inline-flex items-center rounded-lg px-2 py-1 text-xs font-semibold text-white ${className}`} style={{ background: color }}>
+      {children}
+    </span>
+  )
+}
+
 export function Note({ children }: { children: ReactNode }) {
   return <p className="mt-4 rounded-xl bg-p5/20 px-4 py-2.5 text-[0.95rem]">{children}</p>
 }

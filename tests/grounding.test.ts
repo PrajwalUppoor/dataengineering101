@@ -27,6 +27,10 @@ function claimsOf(m: (typeof modules)[number]): Claim[] {
     add(`section[${i}] code`, s.code)
     add(`section[${i}] callout`, s.callout)
     s.table?.rows.forEach((r, j) => r.forEach((cell, k) => add(`section[${i}] table[${j}][${k}]`, cell, 1)))
+    const ex = s.exercise
+    if (ex?.kind === 'sort') ex.items.forEach((it, j) => add(`section[${i}] sort item[${j}]`, it.text, 4))
+    if (ex?.kind === 'order') ex.steps.forEach((st, j) => add(`section[${i}] order step[${j}]`, st, 4))
+    if (ex?.kind === 'match') ex.pairs.forEach((p, j) => add(`section[${i}] match right[${j}]`, p.right, 8))
   })
   m.flashcards.forEach((f, i) => add(`flashcard[${i}] back`, f.back))
   m.quiz.forEach((q, i) => {
@@ -65,6 +69,22 @@ describe('course structure', () => {
       expect(q.options.length).toBeGreaterThanOrEqual(2)
       expect(new Set(q.options.map(normalize)).size).toBe(q.options.length)
     }
+  })
+})
+
+describe('exercises are well formed', () => {
+  const all = modules.flatMap((m) => m.sections.filter((s) => s.exercise).map((s) => [`${m.num} ${s.heading}`, s.exercise!] as const))
+  it('there is at least one exercise in most lessons', () => {
+    expect(new Set(all.map(([w]) => w.split(' ')[0])).size).toBeGreaterThanOrEqual(20)
+  })
+  it.each(all)('%s', (_w, ex) => {
+    if (ex.kind === 'sort') {
+      expect(ex.buckets.length).toBeGreaterThanOrEqual(2)
+      ex.items.forEach((it) => expect(it.bucket).toBeLessThan(ex.buckets.length))
+      ex.buckets.forEach((_, b) => expect(ex.items.some((it) => it.bucket === b)).toBe(true))
+    }
+    if (ex.kind === 'order') expect(new Set(ex.steps).size).toBe(ex.steps.length)
+    if (ex.kind === 'match') expect(new Set(ex.pairs.map((p) => p.right)).size).toBe(ex.pairs.length)
   })
 })
 

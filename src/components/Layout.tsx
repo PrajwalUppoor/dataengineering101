@@ -1,4 +1,4 @@
-import { BookOpen, Clapperboard, Home, Layers, ListChecks, Search } from 'lucide-react'
+import { BookOpen, Clapperboard, FlaskConical, Home, Layers, ListChecks, Search } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useProgress } from '../lib/progress'
@@ -9,6 +9,7 @@ import { Logo } from './ui'
 const NAV = [
   { to: '/', label: 'Home', icon: Home, end: true },
   { to: '/learn', label: 'Lessons', icon: BookOpen },
+  { to: '/lab', label: 'Lab', icon: FlaskConical },
   { to: '/flashcards', label: 'Flashcards', icon: Layers },
   { to: '/reels', label: 'Reels', icon: Clapperboard },
   { to: '/quiz', label: 'Quiz', icon: ListChecks },
@@ -78,7 +79,7 @@ export function Layout() {
         <Outlet />
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-white/95 backdrop-blur md:hidden" aria-label="Main">
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-line bg-white/95 backdrop-blur md:hidden" aria-label="Main">
         {NAV.map((n) => (
           <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `flex flex-col items-center gap-0.5 py-2 text-[0.7rem] ${isActive ? 'text-ink font-semibold' : 'text-muted'}`}>
             <n.icon size={20} aria-hidden="true" />

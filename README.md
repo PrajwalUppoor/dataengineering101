@@ -7,7 +7,9 @@ An interactive, animated learning platform for Big Data and Apache Spark. All of
 | Feature | What it does |
 | --- | --- |
 | **25 lessons** | One per course document, in the documents' order, grouped into four tracks. Key sentences, tables and code are quoted from the PDF. |
-| **26 simulators** | Interactive, animated models of the hard ideas: HDFS block replication, MapReduce, partitions → tasks, narrow vs wide shuffles, repartition vs coalesce, window ranking, Python UDF serialization, cache storage levels, join strategies, hash vs sort aggregate, Catalyst stages, AQE skew and salting, executor sizing, executor memory regions, spark-submit, Spark on YARN, Delta Lake optimistic concurrency, Parquet columnar reads, mergeSchema and more. |
+| **66 simulators** | Interactive, animated models covering every core concept in the notes, including disk vs in-memory processing, HDFS read path and NameNode failure, HDFS vs cloud storage, lake vs warehouse vs lakehouse, MapReduce, RDD lineage recovery and laziness, partitions → tasks, narrow vs wide shuffles, groupBy internals, read modes, a DataFrame transformation playground, set operations, all join types on the notes' employee data, window ranking, JVM/Py4J, garbage collection, serialization, Python UDF cost, write modes, partitionBy pruning, bucketing, small files, caching, hash tables, sort-merge and broadcast joins, Catalyst, Tungsten codegen, AQE (skew, salting, join switching), fat vs thin executors, dynamic allocation, the external shuffle service, spark-submit and config priority, nested JSON and explode, mergeSchema, Parquet encodings and row-group pruning, ACID failures, Delta time travel and concurrency, YARN flow, schedulers and deploy modes, executor memory, off-heap, disk spill and driver OOM. |
+| **24 exercises** | Sort-into-groups, put-in-order and match-the-pairs practice built from the notes' own lists (3Vs, MapReduce flow, Catalyst stages, ACID, storage levels, join strategies and more). |
+| **Lab** | One page with every simulator and exercise, filterable, each linking back to its lesson. |
 | **Flashcards** | 179 cards with 3D flip, swipe gestures, keyboard shortcuts (space, 1, 2) and Leitner spaced repetition saved in the browser. |
 | **Reels** | 37 vertical, full-screen concept reels with kinetic type. Background music streams from the [JioSaavn API](https://jiosaavn-api-f7gj.onrender.com) with mood presets (Lo-fi, Focus, Piano, Chill). |
 | **Quizzes** | 79 questions, per lesson or a mixed set. Each answer is shown next to the exact line from the notes that proves it. |
@@ -17,15 +19,16 @@ An interactive, animated learning platform for Big Data and Apache Spark. All of
 ## Ground truth: how content is validated
 
 1. `npm run corpus` extracts the text of every PDF in `knowledge/pdfs` with pdf.js into `knowledge/corpus/NN.txt`.
-2. Content lives in typed modules in `src/content/`. Facts (lesson points, callouts, code, table cells, flashcard answers, correct quiz answers, quiz evidence and reel lines) must be **verbatim** text from their lesson's PDF.
+2. Content lives in typed modules in `src/content/`. Facts (lesson points, callouts, code, table cells, flashcard answers, correct quiz answers, quiz evidence, reel lines, exercise items and simulator captions) must be **verbatim** text from their lesson's PDF.
 3. The tests enforce this:
    - `tests/grounding.test.ts` checks every fact against its own source document. Matching ignores case, whitespace, punctuation, bullets and page footers, but any changed or invented wording fails.
    - `tests/corpus-sync.test.ts` re-extracts every PDF and checks the committed corpus is identical, so the ground truth itself can't drift.
    - `tests/calc.test.ts` pins the simulators' math to the worked examples in the notes (for example 300 MB → 128 + 128 + 44 MB blocks, 6 nodes × 16 cores × 64 GB → 18 executors and 90 cores).
+   - Captions in the simulators in `Foundations.tsx`, `DataFrames.tsx`, `Tuning.tsx` and `Production.tsx` are declared with their source document in `NOTES_*` tables, and `tests/viz-notes.test.ts` checks each one against the PDF. (The first 26 simulators quote the notes in their captions too, but those captions are not yet machine-checked.) Exercise items are checked the same way as lesson facts.
    - `src/lib/facts.ts` lists every constant the simulators use (128 MB, replication 3, 200 shuffle partitions, 300 MB reserved, 0.6 fraction, 384 MB overhead...) with its source quote; each one is tested.
-   - `tests/music.test.ts` and `tests/render.test.tsx` cover the music client and render every route and lesson.
+   - `tests/music.test.ts` and `tests/render.test.tsx` cover the music client and render every route, lesson, simulator and exercise.
 
-Headings, quiz questions, wrong answer options and button labels are not facts, so they are not checked.
+Headings, quiz questions, wrong answer options, button labels and the sample rows a simulator animates are not facts, so they are not checked. Simulators that use illustrative numbers say so in their header.
 
 ## Run locally
 

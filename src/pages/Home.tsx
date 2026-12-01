@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Check, Clapperboard, Cpu, Layers, ListChecks, RotateCcw } from 'lucide-react'
+import { Check, Clapperboard, Cpu, FlaskConical, Layers, ListChecks, RotateCcw } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { modules, tracks } from '../content'
@@ -95,6 +95,8 @@ export default function Home() {
   const reels = modules.reduce((a, m) => a + m.reels.length, 0)
   const quizCount = modules.reduce((a, m) => a + m.quiz.length, 0)
   const started = p.completed.length > 0 || p.visited.length > 0
+  const sims = new Set(modules.flatMap((m) => m.sections.map((s) => s.viz).filter(Boolean))).size
+  const exercises = modules.reduce((a, m) => a + m.sections.filter((s) => s.exercise).length, 0)
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -104,7 +106,7 @@ export default function Home() {
             Learn Spark by watching data move.
           </h1>
           <p className="mt-5 max-w-[34rem] text-lg text-ink/75">
-            25 lessons built only from your course notes, from Big Data basics to Delta Lake and memory tuning. Every lesson has a simulator to play with, then flashcards, a quiz and short reels with music.
+            25 lessons built only from your course notes, from Big Data basics to Delta Lake and memory tuning. Every concept has a simulator or exercise to play with, then flashcards, a quiz and short reels with music.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link to={`/learn/${next.slug}`} className="btn btn-primary !px-6 !py-3 text-base">
@@ -128,8 +130,9 @@ export default function Home() {
         <HeroPipeline />
       </section>
 
-      <section className="grid gap-3 pb-12 sm:grid-cols-3" aria-label="Practice">
+      <section className="grid gap-3 pb-12 sm:grid-cols-2 lg:grid-cols-4" aria-label="Practice">
         {[
+          { to: '/lab', icon: FlaskConical, title: 'Lab', text: `${sims} simulators and ${exercises} hands-on exercises`, color: 'var(--color-p2)' },
           { to: '/flashcards', icon: Layers, title: 'Flashcards', text: due ? `${due} of ${cardsTotal} cards due for review` : 'All caught up. Come back tomorrow.', color: 'var(--color-p1)' },
           { to: '/reels', icon: Clapperboard, title: 'Reels', text: `${reels} one-minute concept reels with study music`, color: 'var(--color-p4)' },
           { to: '/quiz', icon: ListChecks, title: 'Quiz', text: `${quizCount} questions, each answer backed by a quote`, color: 'var(--color-p3)' },

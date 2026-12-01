@@ -4,6 +4,10 @@ import { AggregateViz, AqeViz, CacheViz, CatalystViz, ExecutorsViz, JoinsViz, Me
 import { LambdaViz, LazyDagViz, MapReduceViz, NarrowWideViz, PartitionsViz, RepartitionViz, SparkRunViz, UdfViz, WindowViz } from './Execution'
 import { DeltaViz, SubmitViz, YarnViz } from './Platform'
 import { DockerViz, HdfsViz, ParquetViz, ScalingViz, SchemaViz, TablesViz, WriterViz } from './Storage'
+import { CloudStorageViz, ClusterManagersViz, DiskVsMemoryViz, HadoopStackViz, LakehouseViz, LazyTakeViz, LineageViz, NameNodeViz, RddDemoViz } from './Foundations'
+import { ApiLevelsViz, BucketingViz, DfPlaygroundViz, GcViz, GroupByInternalsViz, JoinTypesViz, JvmViz, ReadModesViz, SerdeViz, SetOpsViz, SmallFilesViz, WhyCacheViz, WriteModesViz } from './DataFrames'
+import { AqeSwitchViz, CodegenViz, DynAllocViz, FatThinViz, HashingViz, ShuffleServiceViz, SortMergeViz } from './Tuning'
+import { AcidViz, ConfigPriorityViz, DriverOomViz, EncodingViz, ExplodeViz, OffHeapViz, RowGroupsViz, SpillViz, TimeTravelViz, YarnModesViz, YarnSchedulersViz } from './Production'
 
 export const VIZ: Record<VizId, ComponentType> = {
   scaling: ScalingViz,
@@ -32,4 +36,44 @@ export const VIZ: Record<VizId, ComponentType> = {
   delta: DeltaViz,
   yarn: YarnViz,
   memory: MemoryViz,
+  'disk-vs-memory': DiskVsMemoryViz,
+  'hadoop-stack': HadoopStackViz,
+  namenode: NameNodeViz,
+  'cloud-storage': CloudStorageViz,
+  lakehouse: LakehouseViz,
+  'cluster-managers': ClusterManagersViz,
+  lineage: LineageViz,
+  'lazy-take': LazyTakeViz,
+  'rdd-demo': RddDemoViz,
+  'api-levels': ApiLevelsViz,
+  'groupby-internals': GroupByInternalsViz,
+  'read-modes': ReadModesViz,
+  'df-playground': DfPlaygroundViz,
+  'set-ops': SetOpsViz,
+  'join-types': JoinTypesViz,
+  jvm: JvmViz,
+  gc: GcViz,
+  serde: SerdeViz,
+  'write-modes': WriteModesViz,
+  bucketing: BucketingViz,
+  'small-files': SmallFilesViz,
+  'why-cache': WhyCacheViz,
+  hashing: HashingViz,
+  'sort-merge': SortMergeViz,
+  codegen: CodegenViz,
+  'aqe-switch': AqeSwitchViz,
+  'fat-thin': FatThinViz,
+  'dyn-alloc': DynAllocViz,
+  'shuffle-service': ShuffleServiceViz,
+  'config-priority': ConfigPriorityViz,
+  explode: ExplodeViz,
+  encoding: EncodingViz,
+  'row-groups': RowGroupsViz,
+  acid: AcidViz,
+  'time-travel': TimeTravelViz,
+  'yarn-schedulers': YarnSchedulersViz,
+  'yarn-modes': YarnModesViz,
+  offheap: OffHeapViz,
+  spill: SpillViz,
+  'driver-oom': DriverOomViz,
 }

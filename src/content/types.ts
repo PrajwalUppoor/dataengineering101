@@ -33,6 +33,57 @@ export type VizId =
   | 'delta'
   | 'yarn'
   | 'memory'
+  | 'disk-vs-memory'
+  | 'hadoop-stack'
+  | 'namenode'
+  | 'cloud-storage'
+  | 'lakehouse'
+  | 'cluster-managers'
+  | 'lineage'
+  | 'lazy-take'
+  | 'rdd-demo'
+  | 'api-levels'
+  | 'groupby-internals'
+  | 'read-modes'
+  | 'df-playground'
+  | 'set-ops'
+  | 'join-types'
+  | 'jvm'
+  | 'gc'
+  | 'serde'
+  | 'write-modes'
+  | 'bucketing'
+  | 'small-files'
+  | 'why-cache'
+  | 'hashing'
+  | 'sort-merge'
+  | 'codegen'
+  | 'aqe-switch'
+  | 'fat-thin'
+  | 'dyn-alloc'
+  | 'shuffle-service'
+  | 'config-priority'
+  | 'explode'
+  | 'encoding'
+  | 'row-groups'
+  | 'acid'
+  | 'time-travel'
+  | 'yarn-schedulers'
+  | 'yarn-modes'
+  | 'offheap'
+  | 'spill'
+  | 'driver-oom'
+
+/**
+ * Practice exercises attached to a section.
+ * sort: items (verbatim) go into buckets (labels are copy).
+ * order: steps (verbatim) listed in the correct order.
+ * match: each left label (copy) pairs with a right text (verbatim).
+ */
+export type Exercise =
+  | { kind: 'sort'; prompt: string; buckets: string[]; items: { text: string; bucket: number }[] }
+  | { kind: 'order'; prompt: string; steps: string[] }
+  | { kind: 'match'; prompt: string; pairs: { left: string; right: string }[] }
 
 export interface Table {
   /** verbatim cells */
@@ -50,6 +101,7 @@ export interface Section {
   /** verbatim one-liner shown as a highlighted takeaway */
   callout?: string
   viz?: VizId
+  exercise?: Exercise
 }
 
 export interface Flashcard {

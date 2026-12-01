@@ -7,6 +7,7 @@ import type { Flashcard } from '../content/types'
 import { progress, useProgress } from '../lib/progress'
 import { CodeBlock, DataTable, SourceBadge, pcolor } from '../components/ui'
 import { VIZ } from '../components/viz'
+import { Exercise } from '../components/Exercise'
 import NotFound from './NotFound'
 
 function MiniCard({ card, i }: { card: Flashcard; i: number }) {
@@ -140,6 +141,7 @@ export default function Lesson() {
                   </div>
                 )}
                 {Viz && <Viz />}
+                {s.exercise && <Exercise ex={s.exercise} seed={m.num * 10 + i} />}
               </section>
             )
           })}

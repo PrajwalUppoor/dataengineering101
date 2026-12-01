@@ -1,4 +1,4 @@
-// @vitest-environment jsdom
+// @vitest-environment happy-dom
 /**
  * Smoke tests: every route and every lesson (with its simulators) renders without crashing,
  * and the lesson page shows the document's text.
@@ -9,6 +9,8 @@ import { MemoryRouter } from 'react-router-dom'
 import App from '../src/App'
 import { MusicProvider } from '../src/components/MusicProvider'
 import { modules } from '../src/content'
+import { VIZ } from '../src/components/viz'
+import { Exercise } from '../src/components/Exercise'
 
 beforeAll(() => {
   class IO {
@@ -38,7 +40,7 @@ function at(path: string) {
 }
 
 describe('routes render', () => {
-  it.each(['/', '/learn', '/flashcards', '/quiz', '/reels', '/nope'])('%s', (path) => {
+  it.each(['/', '/learn', '/lab', '/flashcards', '/quiz', '/reels', '/nope'])('%s', (path) => {
     const { container } = at(path)
     expect(container.textContent!.length).toBeGreaterThan(50)
   })
@@ -51,6 +53,28 @@ describe('every lesson renders with its simulators', () => {
     expect(document.body.textContent).toContain(m.sections[0].points[0] ?? m.summary)
     const vizCount = m.sections.filter((s) => s.viz).length
     expect(document.querySelectorAll('figure').length).toBe(vizCount)
+  })
+})
+
+describe('every simulator renders on its own', () => {
+  it.each(Object.entries(VIZ))('%s', (_id, Viz) => {
+    const { container } = render(<Viz />)
+    expect(container.querySelector('figure')).toBeTruthy()
+  })
+})
+
+describe('every simulator is used by a lesson', () => {
+  it('no orphan simulators', () => {
+    const used = new Set(modules.flatMap((m) => m.sections.map((s) => s.viz).filter(Boolean)))
+    expect(Object.keys(VIZ).filter((id) => !used.has(id as never))).toEqual([])
+  })
+})
+
+describe('every exercise renders', () => {
+  const all = modules.flatMap((m) => m.sections.filter((s) => s.exercise).map((s) => [`${m.num} ${s.heading}`, s.exercise!] as const))
+  it.each(all)('%s', (_w, ex) => {
+    const { container } = render(<Exercise ex={ex} />)
+    expect(container.textContent).toContain(ex.prompt)
   })
 })
 

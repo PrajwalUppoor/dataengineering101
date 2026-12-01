@@ -7,6 +7,7 @@ import Flashcards from './pages/Flashcards'
 import Reels from './pages/Reels'
 import Quiz from './pages/Quiz'
 import NotFound from './pages/NotFound'
+import Lab from './pages/Lab'
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="/learn" element={<Lessons />} />
         <Route path="/learn/:slug" element={<Lesson />} />
         <Route path="/flashcards" element={<Flashcards />} />
+        <Route path="/lab" element={<Lab />} />
         <Route path="/quiz" element={<Quiz />} />
         <Route path="/quiz/:slug" element={<Quiz />} />
         <Route path="*" element={<NotFound />} />

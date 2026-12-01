@@ -3,8 +3,9 @@ import { m01_05 } from './m01-05'
 import { m06_10 } from './m06-10'
 import { m11_17 } from './m11-17'
 import { m18_25 } from './m18-25'
+import { enrich } from './enrich'
 
-export const modules: Module[] = [...m01_05, ...m06_10, ...m11_17, ...m18_25].sort((a, b) => a.num - b.num)
+export const modules: Module[] = enrich([...m01_05, ...m06_10, ...m11_17, ...m18_25].sort((a, b) => a.num - b.num))
 
 export const tracks: Track[] = [
   { id: 'foundations', title: 'Foundations', blurb: 'Why Big Data needed new tools, and how Hadoop and Spark answered.', modules: [1, 2, 3, 4, 5, 6, 7], color: '#2F6BFF' },
