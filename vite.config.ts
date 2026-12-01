@@ -16,5 +16,14 @@ export default defineConfig({
     hookTimeout: 60000,
     // Pre-bundle big UI libraries so the jsdom render tests start quickly.
     deps: { optimizer: { client: { enabled: true, include: heavyDeps }, ssr: { enabled: true, include: heavyDeps } } },
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.{ts,tsx}'],
+      // main.tsx only mounts the app; types.ts has no runtime code
+      exclude: ['src/main.tsx', 'src/content/types.ts'],
+      reporter: ['text-summary', 'html', 'json-summary'],
+      // `npm run coverage` fails if coverage drops below these
+      thresholds: { lines: 94, statements: 92, functions: 90, branches: 84 },
+    },
   },
 })

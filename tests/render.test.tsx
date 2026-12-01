@@ -3,7 +3,7 @@
  * Smoke tests: every route and every lesson (with its simulators) renders without crashing,
  * and the lesson page shows the document's text.
  */
-import { afterEach, beforeAll, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import App from '../src/App'
@@ -12,21 +12,6 @@ import { modules } from '../src/content'
 import { VIZ } from '../src/components/viz'
 import { Exercise } from '../src/components/Exercise'
 
-beforeAll(() => {
-  class IO {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-    takeRecords() {
-      return []
-    }
-  }
-  // jsdom lacks these browser APIs
-  ;(globalThis as unknown as { IntersectionObserver: unknown }).IntersectionObserver = IO
-  window.scrollTo = () => {}
-  Element.prototype.scrollIntoView = () => {}
-  window.matchMedia ??= ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as typeof window.matchMedia
-})
 afterEach(cleanup)
 
 function at(path: string) {

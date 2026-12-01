@@ -95,7 +95,7 @@ export function ExplodeViz() {
           <FileJson size={14} className="mb-1 inline text-p5" /> {JSON.stringify(ORDERS_JSON, null, 1).replace(/\n\s*/g, ' ').replace(/}, {"order_id/g, '},\n{"order_id')}
         </pre>
         <div className="overflow-x-auto rounded-2xl ring-1 ring-line">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="popLayout" initial={false}>
             <motion.table key={s.step} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="w-full bg-white text-left text-xs sm:text-sm">
               {s.step === 0 ? (
                 <tbody><tr><td className="p-3 text-muted">root<br />├ order_id: long<br />├ customer: struct (id, name)<br />└ items: array&lt;struct (product, price)&gt;</td></tr></tbody>

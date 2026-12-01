@@ -88,7 +88,7 @@ export default function LabConcepts() {
           </ul>
         </aside>
         <section id="lab-item" className="min-w-0 scroll-mt-20">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="popLayout" initial={false}>
             <motion.div key={sel.key} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }}>
               <div className="flex flex-wrap items-center gap-3">
                 <span className="rounded-full px-3 py-1 text-sm font-semibold text-white" style={{ background: trackOf(sel.num).color }}>

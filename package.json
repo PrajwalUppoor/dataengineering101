@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "corpus": "node scripts/build-corpus.mjs",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage"
   },
   "engines": {
     "node": ">=20"

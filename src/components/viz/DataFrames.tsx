@@ -69,7 +69,7 @@ export function ApiLevelsViz() {
       <Seg label="API" value={api} onChange={setApi} options={[{ value: 'rdd', label: 'RDD' }, { value: 'df', label: 'DataFrame' }, { value: 'sql', label: 'Spark SQL table' }]} />
       <div className="mt-5 grid gap-4 md:grid-cols-[1.4fr_1fr]">
         <div className="rounded-2xl bg-canvas p-4">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="popLayout" initial={false}>
             {api === 'rdd' ? (
               <motion.div key="rdd" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-1.5 font-mono text-sm">
                 {TUPLES.map((t, i) => <div key={i}>({t.map((v) => (typeof v === 'string' ? `'${v}'` : v)).join(', ')})</div>)}
@@ -195,7 +195,7 @@ export function ReadModesViz() {
           <div className="mb-2 flex items-center gap-1 font-sans text-xs font-semibold text-muted"><FileText size={13} /> orders.csv</div>
           {CSV.map((r, i) => <div key={i} className={bad(r) ? 'rounded bg-bad/10 text-bad' : ''}>{r.join(',')}</div>)}
         </div>
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="popLayout" initial={false}>
           {failed ? (
             <motion.div key="fail" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1, x: [0, -6, 6, 0] }} exit={{ opacity: 0 }} className="flex items-start gap-2 rounded-2xl bg-bad p-4 text-sm text-white">
               <AlertTriangle size={18} className="shrink-0" /> SparkException: Malformed records are detected in record parsing. Job aborted at row 2.

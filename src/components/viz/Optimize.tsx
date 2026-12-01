@@ -264,7 +264,7 @@ export function CatalystViz() {
           </motion.div>
         ))}
       </div>
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="popLayout" initial={false}>
         <motion.pre key={`${s.step}${typo}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-4 overflow-x-auto rounded-xl bg-ink p-4 font-mono text-xs leading-relaxed text-white sm:text-sm">
           {typo ? 'AnalysisException: cannot resolve column "oort"' : CAT_PLAN[s.step]}
         </motion.pre>

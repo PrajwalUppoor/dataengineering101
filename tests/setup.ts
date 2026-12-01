@@ -13,4 +13,17 @@ if (typeof window !== 'undefined') {
       return Promise.resolve()
     }
   }
+  // Browser APIs the DOM test environment lacks
+  class IO {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return []
+    }
+  }
+  ;(globalThis as unknown as { IntersectionObserver: unknown }).IntersectionObserver = IO
+  window.scrollTo = () => {}
+  Element.prototype.scrollIntoView = () => {}
+  window.matchMedia ??= ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as typeof window.matchMedia
 }

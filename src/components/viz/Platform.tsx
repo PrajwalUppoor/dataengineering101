@@ -118,10 +118,10 @@ export function YarnViz() {
           </div>
         </div>
       </div>
-      <AnimatePresence mode="wait">
-        <motion.p key={s.step} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-4 rounded-xl bg-p5/20 px-4 py-2.5">
-          <b>{String(s.step + 1).padStart(2, '0')}.</b> {cur.d}
-        </motion.p>
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.div key={s.step} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+          <DocNote pre={`${String(s.step + 1).padStart(2, '0')}.`} q={[24, cur.d]} />
+        </motion.div>
       </AnimatePresence>
     </Frame>
   )

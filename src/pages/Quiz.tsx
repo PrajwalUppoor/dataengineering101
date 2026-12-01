@@ -126,7 +126,7 @@ function Runner({ title, questions, quizKey, onRestart }: { title: string; quest
         </span>
         <span>Score {score}</span>
       </div>
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="popLayout" initial={false}>
         <motion.div key={i} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.25 }} className="mt-6">
           <div className="flex items-center gap-2 text-sm text-muted">
             <span className="h-2.5 w-2.5 rounded-[3px]" style={{ background: trackOf(q.num).color }} />

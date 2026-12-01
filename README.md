@@ -33,6 +33,17 @@ An interactive, animated learning platform for Big Data and Apache Spark. All of
    - `tests/engine.test.ts` checks the engine's results against direct computation and the twin against the notes' rules and demos (partition formula, stages, 200 shuffle partitions, join strategies, AQE, skew, driver OOM, cache, spill). `tests/cases.test.ts` checks that each case study's reference solution passes and each starter leaves something to fix; `tests/lab.test.ts` runs every playground example and builder preset.
    - `tests/music.test.ts` and `tests/render.test.tsx` cover the music client and render every route, lesson, simulator and exercise.
 
+### What else is tested
+
+| Area | Tests |
+| --- | --- |
+| Interactive UI | Flashcards (flip, keyboard, spaced repetition, empty states), quizzes (right/wrong, evidence, scoring), every exercise solved through the UI, lessons (complete, neighbours), search palette (keyboard and mouse), music player against a mocked JioSaavn API (play, next, moods, errors, blocked playback), reels (start, save, filter, timed reveal, pause, shortcuts) |
+| Simulators | All 66 are stress-tested (every button, slider at min/mid/max, every option, timers run) with no errors or React warnings; key ones are checked against the notes' numbers (HDFS 128+128+44, executor sizing 3/18/90, memory 300 MB + 0.6, join types 9/10/10/11, set operations, window ranks, Delta conflicts, config priority) |
+| Lab | Playground (run, Ctrl+Enter, Tab, errors with lines, examples, saved code, cluster changes, dataset browser), scenario builder (every step type and control, sinks, presets, open in playground), case studies (hints, solution, grading, XP), concept gallery, twin view |
+| Engine | Tokenizer, parser and Python semantics; every column function, aggregate and window function; joins, set operations, readers and writers; Spark-style output; twin rules, warnings, physical plans; datasets; builder code generation; grading messages |
+| Accessibility | Every page and lesson: named buttons, links and form controls, image alt text, one h1, unique ids |
+| Project | Progress store (XP, streaks, Leitner, persistence, corrupt storage), search ranking, content structure, render.yaml, package scripts, repository hygiene |
+
 Headings, quiz questions, wrong answer options, button labels and the sample rows a simulator animates are not facts, so they are not checked. The lab's sample datasets are synthetic, and the twin's timings are a simplified model: a few settings that the notes don't specify (a 10 MB default broadcast threshold, AQE's ~64 MB target and 5x skew factor, read and shuffle speeds) use Spark-like defaults and are labelled as such. Simulators that use illustrative numbers say so in their header.
 
 ## Run locally
@@ -40,7 +51,8 @@ Headings, quiz questions, wrong answer options, button labels and the sample row
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # all ground-truth, logic and render tests
+npm test           # all ~2,300 tests (ground truth, engine, twin, UI, accessibility)
+npm run coverage   # same, with a coverage report; fails below the thresholds in vite.config.ts
 npm run build      # production build in dist/
 ```
 
