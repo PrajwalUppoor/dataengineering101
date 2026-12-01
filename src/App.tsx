@@ -7,7 +7,11 @@ import Flashcards from './pages/Flashcards'
 import Reels from './pages/Reels'
 import Quiz from './pages/Quiz'
 import NotFound from './pages/NotFound'
-import Lab from './pages/Lab'
+import LabHub from './pages/LabHub'
+import LabConcepts from './pages/LabConcepts'
+import Playground from './pages/Playground'
+import Builder from './pages/Builder'
+import { CaseDetail, CaseList } from './pages/Cases'
 
 export default function App() {
   return (
@@ -18,7 +22,12 @@ export default function App() {
         <Route path="/learn" element={<Lessons />} />
         <Route path="/learn/:slug" element={<Lesson />} />
         <Route path="/flashcards" element={<Flashcards />} />
-        <Route path="/lab" element={<Lab />} />
+        <Route path="/lab" element={<LabHub />} />
+        <Route path="/lab/concepts" element={<LabConcepts />} />
+        <Route path="/lab/playground" element={<Playground />} />
+        <Route path="/lab/builder" element={<Builder />} />
+        <Route path="/lab/cases" element={<CaseList />} />
+        <Route path="/lab/cases/:id" element={<CaseDetail />} />
         <Route path="/quiz" element={<Quiz />} />
         <Route path="/quiz/:slug" element={<Quiz />} />
         <Route path="*" element={<NotFound />} />

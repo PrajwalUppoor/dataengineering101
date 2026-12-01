@@ -40,7 +40,7 @@ function at(path: string) {
 }
 
 describe('routes render', () => {
-  it.each(['/', '/learn', '/lab', '/flashcards', '/quiz', '/reels', '/nope'])('%s', (path) => {
+  it.each(['/', '/learn', '/lab', '/lab/concepts', '/lab/playground', '/lab/builder', '/lab/cases', '/lab/cases/top-states', '/flashcards', '/quiz', '/reels', '/nope'])('%s', (path) => {
     const { container } = at(path)
     expect(container.textContent!.length).toBeGreaterThan(50)
   })

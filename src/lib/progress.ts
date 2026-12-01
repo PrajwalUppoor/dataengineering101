@@ -15,12 +15,13 @@ export interface Progress {
   quizBest: Record<string, number>
   cards: Record<string, CardState>
   savedReels: string[]
+  solvedCases: string[]
   xp: number
   streak: { last: string; count: number }
 }
 
 const KEY = 'de101-progress-v1'
-const empty: Progress = { completed: [], visited: [], quizBest: {}, cards: {}, savedReels: [], xp: 0, streak: { last: '', count: 0 } }
+const empty: Progress = { completed: [], visited: [], quizBest: {}, cards: {}, savedReels: [], solvedCases: [], xp: 0, streak: { last: '', count: 0 } }
 
 function load(): Progress {
   try {
@@ -87,6 +88,10 @@ export const progress = {
   toggleReel(id: string) {
     const saved = state.savedReels.includes(id)
     commit({ ...state, savedReels: saved ? state.savedReels.filter((r) => r !== id) : [...state.savedReels, id] })
+  },
+  solveCase(id: string) {
+    if (state.solvedCases.includes(id)) return
+    commit({ ...state, solvedCases: [...state.solvedCases, id], xp: state.xp + 100, streak: bumpStreak(state) })
   },
   reset() {
     commit(empty)

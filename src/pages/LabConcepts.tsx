@@ -5,6 +5,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { modules, trackOf } from '../content'
 import { Exercise } from '../components/Exercise'
 import { VIZ } from '../components/viz'
+import { LabNav } from '../components/lab/LabNav'
 
 interface Entry {
   key: string
@@ -23,7 +24,7 @@ const ENTRIES: Entry[] = modules.flatMap((m) =>
   ]),
 )
 
-export default function Lab() {
+export default function LabConcepts() {
   const [params, setParams] = useSearchParams()
   const [kind, setKind] = useState<'all' | 'sim' | 'ex'>('all')
   const [q, setQ] = useState('')
@@ -39,8 +40,9 @@ export default function Lab() {
   const exs = ENTRIES.filter((e) => e.kind === 'ex').length
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <h1 className="text-[clamp(2.2rem,5vw,3.4rem)] font-extrabold">Lab</h1>
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <LabNav />
+      <h1 className="mt-6 text-[clamp(2rem,4.5vw,3rem)] font-extrabold">Concept simulators</h1>
       <p className="mt-3 max-w-2xl text-lg text-ink/75">
         {sims} simulators and {exs} practice exercises, one place. Pick a concept, play with it, then jump to the full lesson.
       </p>

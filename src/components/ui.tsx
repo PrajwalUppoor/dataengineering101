@@ -42,16 +42,16 @@ export function CodeBlock({ code }: { code: string }) {
   )
 }
 
-/** Tiny highlighter: strings, comments, numbers. Enough to make code scannable. */
-function highlight(line: string): ReactNode[] {
+/** Tiny highlighter: comments, strings, numbers and Python keywords. Enough to make code scannable. */
+export function highlight(line: string): ReactNode[] {
   const out: ReactNode[] = []
-  const re = /(#.*$|--.*$)|("[^"]*"|'[^']*')|(\b\d+(?:\.\d+)?\b)/g
+  const re = /(#.*$|--.*$)|("[^"]*"?|'[^']*'?)|(\b\d+(?:\.\d+)?\b)|(\b(?:from|import|as|True|False|None|and|or|not|in)\b)/g
   let last = 0
   let m: RegExpExecArray | null
   let k = 0
   while ((m = re.exec(line))) {
     if (m.index > last) out.push(line.slice(last, m.index))
-    const color = m[1] ? '#8A90BE' : m[2] ? '#9FE3C9' : '#FFC79A'
+    const color = m[1] ? '#8A90BE' : m[2] ? '#9FE3C9' : m[3] ? '#FFC79A' : '#F79AC0'
     out.push(
       <span key={k++} style={{ color, fontStyle: m[1] ? 'italic' : undefined }}>
         {m[0]}
