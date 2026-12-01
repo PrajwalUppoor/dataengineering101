@@ -4,7 +4,30 @@ import { useMemo, useState } from 'react'
 import { hdfsBlocks, replicaPlacement } from '../../lib/calc'
 import { FACTS } from '../../lib/facts'
 import { pcolor } from '../ui'
-import { Frame, Note, Seg, Slider, Stat } from './kit'
+import { DocNote, Frame, Hint, Seg, Slider, Stat, type DocQuote } from './kit'
+
+export const NOTES_STORAGE = {
+  vlimit: [1, 'Scaling is done by upgrading the same server with more RAM, CPU, or storage, but this approach has a natural physical limit.'],
+  vertical: [1, 'Scaling = Add more RAM/CPU (Vertical Scaling)'],
+  horizontal: [1, 'Scaling = Add more machines (Horizontal Scaling)'],
+  replicated: [3, 'Each block is replicated multiple times for fault tolerance.'],
+  survives: [1, 'Replication ensures that the system continues to operate even if one node fails, providing reliability and fault tolerance.'],
+  imageClass: [5, 'Image = class Container = object (instance)'],
+  anywhere: [5, 'Docker = Package your app once, run it anywhere.'],
+  managed: [11, 'A managed table is a table where Spark/Hive manages both metadata AND data.'],
+  managedDrop: [11, 'If you DROP the table data is deleted'],
+  extMeta: [11, 'Spark stores ONLY metadata in the metastore'],
+  extDrop: [11, 'DROP TABLE deletes only metadata, NOT data files'],
+  partCols: [12, 'Partition columns are not written inside files'],
+  lowCard: [12, 'Partition only on low cardinality columns'],
+  columnar: [22, 'Parquet stores data column by column, not row by row.'],
+  benefits: [22, 'less IO faster scans lower memory usage'],
+  union: [21, 'Spark computes union of columns across files'],
+  missingNull: [21, 'Missing columns null'],
+  oneFile: [21, 'Spark reads schema from one file only'],
+  notGuaranteed: [21, 'Which file is chosen is not guaranteed'],
+} satisfies Record<string, DocQuote>
+const N = NOTES_STORAGE
 
 /* ---------- 01: vertical vs horizontal scaling ---------- */
 export function ScalingViz() {
@@ -52,13 +75,7 @@ export function ScalingViz() {
           ))
         )}
       </div>
-      <Note>
-        {mode === 'mono'
-          ? overflow
-            ? 'Scaling is done by upgrading the same server with more RAM, CPU, or storage, but this approach has a natural physical limit.'
-            : 'Scaling = Add more RAM/CPU (Vertical Scaling)'
-          : 'Scaling = Add more machines (Horizontal Scaling)'}
-      </Note>
+      <DocNote q={mode === 'mono' ? (overflow ? N.vlimit : N.vertical) : N.horizontal} />
     </Frame>
   )
 }
@@ -129,11 +146,8 @@ export function HdfsViz() {
           </button>
         ))}
       </div>
-      <Note>
-        {dead === null
-          ? 'Click a DataNode to fail it. Each block is replicated multiple times for fault tolerance.'
-          : `DataNode ${dead + 1} is down, yet every block still has ${Math.min(...blocks.map((_, b) => alive(b + 1)))}+ live copies. Replication ensures that the system continues to operate even if one node fails.`}
-      </Note>
+      {dead === null && <Hint>Click a DataNode to fail it.</Hint>}
+      <DocNote q={dead === null ? N.replicated : N.survives} pre={dead === null ? undefined : `DataNode ${dead + 1} is down, yet every block still has ${Math.min(...blocks.map((_, b) => alive(b + 1)))}+ live copies.`} />
     </Frame>
   )
 }
@@ -170,7 +184,7 @@ export function DockerViz() {
           {!containers && <span className="self-center text-sm text-muted">No containers yet</span>}
         </div>
       </div>
-      <Note>Image = class Container = object (instance). Docker = Package your app once, run it anywhere.</Note>
+      <DocNote q={[N.imageClass, N.anywhere]} />
     </Frame>
   )
 }
@@ -213,9 +227,7 @@ export function TablesViz() {
           </div>
         </div>
       </div>
-      <Note>
-        {kind === 'managed' ? 'A managed table is a table where Spark/Hive manages both metadata AND data. If you DROP the table data is deleted.' : 'Spark stores ONLY metadata in the metastore. DROP TABLE deletes only metadata, NOT data files.'}
-      </Note>
+      <DocNote q={kind === 'managed' ? [N.managed, N.managedDrop] : [N.extMeta, N.extDrop]} />
     </Frame>
   )
 }
@@ -269,7 +281,7 @@ export function WriterViz() {
           )
         })}
       </div>
-      <Note>Partition columns are not written inside files. Partition only on low cardinality columns.</Note>
+      <DocNote q={[N.partCols, N.lowCard]} />
     </Frame>
   )
 }
@@ -335,7 +347,7 @@ export function ParquetViz() {
         <Stat label="Cells scanned" value={`${cellsRead} / 15`} tone={cellsRead < 15 ? 'var(--color-good)' : undefined} />
         <Stat label="Columns read" value={query === 'id' && layout === 'col' ? 'only id' : 'all'} />
       </div>
-      <Note>Parquet stores data column by column, not row by row. Benefits: less IO, faster scans, lower memory usage.</Note>
+      <DocNote q={[N.columnar, N.benefits]} />
     </Frame>
   )
 }
@@ -386,7 +398,7 @@ export function SchemaViz() {
           </AnimatePresence>
         </div>
       </div>
-      <Note>{merge ? 'Spark computes union of columns across files. Missing columns null.' : 'Spark reads schema from one file only. Which file is chosen is not guaranteed.'}</Note>
+      <DocNote q={merge ? [N.union, N.missingNull] : [N.oneFile, N.notGuaranteed]} />
     </Frame>
   )
 }

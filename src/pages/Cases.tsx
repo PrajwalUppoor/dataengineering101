@@ -14,12 +14,13 @@ import { runScript, type RunResult } from '../lib/engine/runner'
 import { progress, useProgress } from '../lib/progress'
 import NotFound from './NotFound'
 
-function LessonChip({ n }: { n: number }) {
+function LessonChip({ n, short = false }: { n: number; short?: boolean }) {
   const m = moduleByNum(n)
   if (!m) return null
   return (
-    <Link to={`/learn/${m.slug}`} className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold ring-1 ring-line hover:ring-ink">
-      Lesson {n}: {m.title}
+    <Link to={`/learn/${m.slug}`} title={m.title} className="inline-block rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold ring-1 ring-line hover:ring-ink">
+      Lesson {n}
+      {short ? '' : `: ${m.title}`}
     </Link>
   )
 }
@@ -115,8 +116,8 @@ export function CaseDetail() {
       <Link to="/lab/cases" className="mt-6 inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
         <ArrowLeft size={14} /> All case studies
       </Link>
-      <div className="mt-3 grid gap-6 xl:grid-cols-[24rem_minmax(0,1fr)]">
-        <aside className="space-y-4">
+      <div className="mt-3 grid grid-cols-1 gap-6 xl:grid-cols-[24rem_minmax(0,1fr)]">
+        <aside className="min-w-0 space-y-4 [overflow-wrap:anywhere]">
           <div className="rounded-3xl bg-white p-5 ring-1 ring-line">
             {solved && (
               <span className="mb-2 inline-flex items-center gap-1 rounded-full bg-good/10 px-2 py-0.5 text-xs font-semibold text-good">
@@ -154,7 +155,7 @@ export function CaseDetail() {
             <AnimatePresence>
               {c.hints.slice(0, hints).map((h, i) => (
                 <motion.p key={i} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="mt-3 rounded-xl bg-p5/15 px-3 py-2 text-sm">
-                  {h.text} <LessonChip n={h.lesson} />
+                  {h.text} <LessonChip n={h.lesson} short />
                 </motion.p>
               ))}
             </AnimatePresence>
@@ -190,9 +191,9 @@ export function CaseDetail() {
               Cluster: {clusterFor(c).executors} executors × {clusterFor(c).executorCores} cores, {clusterFor(c).executorMemoryGB} GB each
             </span>
           </div>
-          <div className="grid gap-4 lg:grid-cols-2">
-            <CodeEditor value={code} onChange={setCode} onRun={() => run(false)} errorLine={res?.error?.line} height="24rem" />
-            <Console output={res?.output ?? []} ran={!!res} height="24rem" />
+          <div className="grid grid-cols-1 gap-4 2xl:grid-cols-2">
+            <CodeEditor value={code} onChange={setCode} onRun={() => run(false)} errorLine={res?.error?.line} height="min(26rem, 70vh)" />
+            <Console output={res?.output ?? []} ran={!!res} height="min(20rem, 60vh)" />
           </div>
 
           <AnimatePresence>
@@ -209,13 +210,13 @@ export function CaseDetail() {
                 </div>
                 <ul className="mt-3 space-y-2">
                   {checks.map((x, i) => (
-                    <motion.li key={x.label} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.12 }} className="flex gap-2.5 text-sm">
+                    <motion.li key={x.label} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.12 }} className="flex min-w-0 gap-2.5 text-sm">
                       {x.ok ? <Check size={18} className="shrink-0 text-good" /> : <X size={18} className="shrink-0 text-bad" />}
-                      <span>
+                      <span className="min-w-0 flex-1 break-words">
                         <b>{x.label}</b>
                         {x.detail && <span className="block text-ink/75">{x.detail}</span>}
                       </span>
-                      {x.lesson && <span className="ml-auto shrink-0"><LessonChip n={x.lesson} /></span>}
+                      {x.lesson && <span className="shrink-0"><LessonChip n={x.lesson} short /></span>}
                     </motion.li>
                   ))}
                 </ul>

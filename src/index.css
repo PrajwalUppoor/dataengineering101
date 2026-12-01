@@ -55,8 +55,12 @@
     background: color-mix(in srgb, var(--color-p5) 55%, transparent);
   }
   code,
-  pre {
+  pre,
+  textarea {
     font-family: var(--font-mono);
+    /* show <= and != as typed, not as ligature glyphs */
+    font-variant-ligatures: none;
+    font-feature-settings: 'calt' 0, 'liga' 0;
   }
 }
 

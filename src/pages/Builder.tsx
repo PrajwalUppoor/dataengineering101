@@ -13,7 +13,7 @@ import { formatShow } from '../lib/engine/frame'
 import { runScript } from '../lib/engine/runner'
 import { DEFAULT_CLUSTER, type ClusterConfig } from '../lib/engine/twin'
 
-const field = 'h-9 rounded-lg bg-white px-2 text-sm ring-1 ring-line'
+const field = 'h-9 max-w-full min-w-0 rounded-lg bg-white px-2 text-sm ring-1 ring-line'
 const OPS = ['==', '!=', '>', '>=', '<', '<=']
 
 function ColSelect({ cols, value, onChange, label }: { cols: string[]; value: string; onChange: (v: string) => void; label: string }) {
@@ -191,12 +191,12 @@ export default function Builder() {
         </div>
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-        <div className="space-y-3">
+      <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+        <div className="min-w-0 space-y-3">
           <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-ink p-4 text-white">
             <Database size={18} />
             <span className="font-semibold">Read</span>
-            <select aria-label="source dataset" className="h-9 rounded-lg bg-white px-2 text-sm text-ink" value={sc.source} onChange={(e) => setSc({ ...sc, source: e.target.value, steps: [] })}>
+            <select aria-label="source dataset" className="h-9 min-w-0 max-w-full flex-1 rounded-lg bg-white px-2 text-sm text-ink sm:flex-none" value={sc.source} onChange={(e) => setSc({ ...sc, source: e.target.value, steps: [] })}>
               {datasets().map((d) => <option key={d.name} value={d.name}>{d.title} ({d.path})</option>)}
             </select>
             <span className="ml-auto text-xs text-white/60">{trail[0]?.cols.length ?? 0} columns</span>
@@ -267,7 +267,7 @@ export default function Builder() {
           </div>
         </div>
 
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <div className="grid grid-cols-3 gap-2">
             <div className="rounded-xl bg-white px-3 py-2 ring-1 ring-line"><div className="text-xs text-muted">Stages in the job</div><div className="font-display text-xl font-bold">{1 + wide}</div></div>
             <div className="rounded-xl bg-white px-3 py-2 ring-1 ring-line"><div className="text-xs text-muted">Shuffles</div><div className="font-display text-xl font-bold">{wide}</div></div>
@@ -296,7 +296,7 @@ export default function Builder() {
         </div>
       </div>
 
-      <div className="mt-8">
+      <div className="mt-8 min-w-0">
         <h2 className="mb-3 text-2xl font-bold">Digital twin</h2>
         <TwinView report={res.report} />
       </div>

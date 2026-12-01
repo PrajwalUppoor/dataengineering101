@@ -124,6 +124,10 @@ export const unalias = (e: Expr): Expr => (e.k === 'alias' ? unalias(e.e) : e)
 
 /* ---------- resolution ---------- */
 export function resolve(fields: SField[], name: string, qual?: string): SField {
+  // df["c"] / df.c carry the DataFrame's id; when that DataFrame was not joined the id is not on
+  // the fields, so fall back to the plain name
+  const q0 = qual
+  if (q0?.startsWith('#') && !fields.some((f) => f.quals.includes(q0))) qual = undefined
   const m = fields.filter((f) => f.name === name && (!qual || f.quals.includes(qual)))
   if (m.length === 1) return m[0]
   if (m.length > 1) throw new EngineError(`[AMBIGUOUS_REFERENCE] Reference \`${qual ? qual + '.' : ''}${name}\` is ambiguous, could be: ${m.map((f) => (f.quals[0] ? f.quals[0] + '.' : '') + f.name).join(', ')}.`)

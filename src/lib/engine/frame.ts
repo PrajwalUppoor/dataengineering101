@@ -910,7 +910,7 @@ export function formatShow(res: Result, n = 20, truncate = true) {
     const s = fmtValue(r[f.key])
     return truncate && s.length > 20 ? s.slice(0, 17) + '...' : s
   }))
-  const w = cols.map((f, i) => Math.max(f.name.length, ...rows.map((r) => r[i].length)))
+  const w = cols.map((f, i) => Math.max(3, f.name.length, ...rows.map((r) => r[i].length))) // Spark's minimum column width is 3
   const line = '+' + w.map((x) => '-'.repeat(x)).join('+') + '+'
   const fmt = (cells: string[]) => '|' + cells.map((c, i) => (truncate ? c.padStart(w[i]) : c.padEnd(w[i]))).join('|') + '|'
   const out = [line, fmt(cols.map((f) => f.name)), line, ...rows.map(fmt), line]

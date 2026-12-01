@@ -135,16 +135,23 @@ export function Stat({ label, value, tone }: { label: string; value: ReactNode; 
 /** [source document number, verbatim text]. Collected per file and checked by tests/viz-notes.test.ts. */
 export type DocQuote = readonly [number, string]
 
-export function DocNote({ q, pre }: { q: DocQuote; pre?: string }) {
+export function DocNote({ q, pre }: { q: DocQuote | DocQuote[]; pre?: string }) {
+  const qs = (Array.isArray(q[0]) ? q : [q]) as DocQuote[]
+  const lessons = [...new Set(qs.map((x) => x[0]))]
   return (
     <p className="mt-4 flex flex-wrap items-baseline gap-x-2 rounded-xl bg-p5/20 px-4 py-2.5 text-[0.95rem]">
       <span>
         {pre && <b className="mr-1">{pre}</b>}
-        {q[1]}
+        {qs.map((x) => x[1]).join(' ')}
       </span>
-      <span className="text-xs text-muted">From lesson {q[0]} notes</span>
+      <span className="text-xs text-muted">From lesson {lessons.join(', ')} notes</span>
     </p>
   )
+}
+
+/** Instructions or remarks derived from what the simulator shows (not quoted facts). */
+export function Hint({ children }: { children: ReactNode }) {
+  return <p className="mt-3 text-sm text-muted">{children}</p>
 }
 
 /** Simple play/pause clock for timeline simulations. */
@@ -164,6 +171,3 @@ export function Pill({ children, color = 'var(--color-ink)', className = '' }: {
   )
 }
 
-export function Note({ children }: { children: ReactNode }) {
-  return <p className="mt-4 rounded-xl bg-p5/20 px-4 py-2.5 text-[0.95rem]">{children}</p>
-}

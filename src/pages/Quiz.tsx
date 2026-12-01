@@ -217,17 +217,17 @@ export default function Quiz() {
         <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white/10">
           <Shuffle size={24} />
         </span>
-        <span>
+        <span className="min-w-0">
           <span className="block font-display text-2xl font-bold">Mixed quiz</span>
           <span className="text-white/70">10 random questions from all 25 lessons{p.quizBest.mixed !== undefined ? `. Best: ${p.quizBest.mixed}/10` : ''}</span>
         </span>
-        <ArrowRight className="ml-auto" />
+        <ArrowRight className="ml-auto shrink-0" />
       </button>
-      <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+      <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {modules.map((x) => {
           const best = p.quizBest[x.slug]
           return (
-            <li key={x.num}>
+            <li key={x.num} className="min-w-0">
               <Link to={`/quiz/${x.slug}`} className="flex items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-line hover:ring-2 hover:ring-ink">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full font-display font-bold text-white" style={{ background: trackOf(x.num).color }}>
                   {x.num}

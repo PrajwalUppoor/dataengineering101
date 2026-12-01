@@ -2,10 +2,37 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { FileJson, Laptop, Server } from 'lucide-react'
 import { useState } from 'react'
 import { pcolor } from '../ui'
-import { Frame, Note, Seg, Slider, StepControls, useStepper } from './kit'
+import { DocNote, Frame, Seg, Slider, StepControls, useStepper, type DocQuote } from './kit'
+
+export const NOTES_PLATFORM = {
+  clientDriver: [20, 'Driver runs on the machine where spark-submit is executed'],
+  clientFor: [20, 'Good for: Development Debugging'],
+  clusterDriver: [20, 'Driver runs on a worker node'],
+  clusterFor: [20, 'Used in: Production Automated pipelines'],
+  bothRead: [23, 'Both read: Table version = 10'],
+  snapshot: [23, 'Both jobs see a consistent snapshot No locks are taken'],
+  independent: [23, 'Now both jobs do their work independently.'],
+  invisible: [23, 'Files are written to storage But nothing is visible yet No table state has changed'],
+  commitA: [23, '"I read version 10 and want to commit version 11"'],
+  commitOk: [23, 'If no: Commit succeeds'],
+  bCommits: [23, 'Job B can still commit Job B becomes version 12 Both jobs succeed.'],
+  sameData: [23, 'Both touch same data.'],
+  rejects: [23, "Delta rejects Job B's commit"],
+  fails: [23, 'Job B fails with a concurrency exception'],
+} satisfies Record<string, DocQuote>
+const N = NOTES_PLATFORM
+/** Each entry is a verbatim line from the notes (checked by tests/viz-notes.test.ts). */
+export const SUBMIT_STEP_QUOTES: DocQuote[] = [
 
 /* ---------- 20: spark-submit ---------- */
-const SUBMIT_STEPS = ['A new Driver JVM is created', 'Driver connects to Cluster Manager', 'Cluster manager allocates executors', 'Executors register back with the driver', 'Driver schedules tasks', 'Job executes and exits']
+  [20, 'A new Driver JVM is created'],
+  [20, 'Driver connects to Cluster Manager'],
+  [20, 'Cluster manager allocates executors'],
+  [20, 'Executors register back with the driver'],
+  [20, 'Driver schedules tasks'],
+  [20, 'Job executes and exits'],
+]
+const SUBMIT_STEPS = SUBMIT_STEP_QUOTES.map(([, t]) => t)
 export function SubmitViz() {
   const [mode, setMode] = useState<'client' | 'cluster'>('client')
   const [ex, setEx] = useState(4)
@@ -47,19 +74,17 @@ export function SubmitViz() {
           </div>
         </div>
       </div>
-      <Note>
-        {SUBMIT_STEPS[s.step]}. {mode === 'client' ? 'Client mode: driver runs on the machine where spark-submit is executed. Good for development and debugging.' : 'Cluster mode: driver runs on a worker node. Used in production and automated pipelines.'}
-      </Note>
+      <DocNote pre={mode === 'client' ? 'Client mode:' : 'Cluster mode:'} q={[SUBMIT_STEP_QUOTES[s.step], ...(mode === 'client' ? [N.clientDriver, N.clientFor] : [N.clusterDriver, N.clusterFor])]} />
     </Frame>
   )
 }
 
 /* ---------- 24: Spark on YARN ---------- */
-const YARN = [
+export const YARN = [
   { t: 'Job Submission', from: 'client', to: 'asm', d: 'The Client submits an application (job) to the cluster through Driver. This request is received specifically by the Applications Manager inside the Resource Manager.' },
   { t: 'Negotiating the Master', from: 'asm', to: 'sched', d: 'The Applications Manager registers the job and asks the Scheduler for a single resource container to run the Application Master.' },
   { t: 'Launching the Master', from: 'asm', to: 'w1', d: 'The Applications Manager connects to Worker Node W-1 and instructs it to start the Application Master container.' },
-  { t: 'Requesting Resources', from: 'w1', to: 'sched', d: 'The now-running Application Master calculates what resources the job needs. It sends a specific request to the Scheduler inside the Resource Manager (e.g., "I need 2 containers with 4GB RAM each").' },
+  { t: 'Requesting Resources', from: 'w1', to: 'sched', d: 'The now-running Application Master (on W-1) calculates what resources the job needs. It sends a specific request to the Scheduler inside the Resource Manager (e.g., "I need 2 containers with 4GB RAM each").' },
   { t: 'Allocating Resources', from: 'sched', to: 'w1', d: 'The Scheduler checks the cluster\'s availability. Once space is found, it sends "Container Tokens" (permission slips) back to the Application Master.' },
   { t: 'Task Execution', from: 'w1', to: 'w38', d: 'The Application Master connects directly to Worker Nodes W-3 and W-8. It presents the tokens to start the actual task containers.' },
   { t: 'Completion & Cleanup', from: 'w1', to: 'client', d: 'Once the job is finished, the Application Master reports the final status to the Client and the Resource Manager. The Application Master then shuts down, and the Scheduler reclaims the resources for other jobs.' },
@@ -112,12 +137,12 @@ export function DeltaViz() {
   if (s.step >= 4 && sc === 'no-conflict') log.push('00000000000000012.json')
   const jobB = sc === 'no-conflict' ? 'Inserts new orders' : 'deletes order_id = 101'
   const jobA = sc === 'no-conflict' ? 'Updates orders where state = "KA"' : 'updates order_id = 101'
-  const text = [
-    'Both read: Table version = 10. Both jobs see a consistent snapshot. No locks are taken.',
-    'Both jobs do their work independently and write new data files, but nothing is visible yet.',
-    'Files are written to storage. But nothing is visible yet. No table state has changed.',
-    'Job A says: "I read version 10 and want to commit version 11". The table has not changed, so the commit succeeds.',
-    sc === 'no-conflict' ? "Job B can still commit. Job B becomes version 12. Both jobs succeed." : "Both touch same data. Delta rejects Job B's commit. Job B fails with a concurrency exception.",
+  const text: DocQuote[][] = [
+    [N.bothRead, N.snapshot],
+    [N.independent],
+    [N.invisible],
+    [N.commitA, N.commitOk],
+    sc === 'no-conflict' ? [N.bCommits] : [N.sameData, N.rejects, N.fails],
   ]
   return (
     <Frame title="Two writers, one Delta table" onReset={s.reset}>
@@ -151,7 +176,7 @@ export function DeltaViz() {
           </ul>
         </div>
       </div>
-      <Note>{text[s.step]}</Note>
+      <DocNote q={text[s.step]} />
     </Frame>
   )
 }

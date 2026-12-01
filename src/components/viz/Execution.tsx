@@ -4,7 +4,43 @@ import { useMemo, useState } from 'react'
 import { initialPartitions, planShape, rankings, taskWaves } from '../../lib/calc'
 import { FACTS } from '../../lib/facts'
 import { pcolor } from '../ui'
-import { Frame, Note, Seg, Slider, Stat, StepControls, useStepper } from './kit'
+import { DocNote, Frame, Hint, Seg, Slider, Stat, StepControls, useStepper, type DocQuote } from './kit'
+
+export const NOTES_EXECUTION = {
+  mrLocal: [2, 'Reads its local data block from HDFS'],
+  mrNoNet: [2, 'No data is sent across the network yet.'],
+  mrSend: [2, 'Each mapper sends (over the network) the relevant key-value pairs to the appropriate reducer.'],
+  mrExpensive: [2, "This cross-node movement is the shuffle -- and it's usually the most expensive phase"],
+  mrSort: [2, 'Hadoop automatically sorts all the keys so that the reducer function receives keys in sorted order.'],
+  mrGroup: [2, 'It also groups all values for the same key together.'],
+  mrOnce: [2, 'Now, the reducer function runs once per unique key.'],
+  mrSum: [2, 'Electronics [200, 400] sum = 600'],
+  mrWrite: [2, 'Reducers write their final aggregated results back to HDFS.'],
+  mrFile: [2, 'Each reducer writes one output file (e.g. part-r-00001'],
+  nextRound: [4, 'If Spark has more tasks than cores, it waits and runs them in the next round.'],
+  eightTasks: [4, 'Each executor can run 4 tasks at the same time.So in total, we can run 8 tasks in parallel'],
+  mapElem: [6, 'map does element-wise transformation. No aggregation.'],
+  mapN: [6, 'For N input elements it will give N output elements'],
+  reduceAgg: [6, 'reduce is used for aggregation, like sum, max, product, etc. it produces single value output.'],
+  lazyPlan: [8, 'Transformations are lazy and they build the logical plan. (DAG)'],
+  actionJob: [8, 'Actions trigger actual execution. Every action creates one job.'],
+  stages: [8, 'number of stages = 1 + number of wide transformations.'],
+  formula: [13, 'Number of partitions will be max(number of cores , filesize/128mb)'],
+  bySize: [8, 'Spark divides data into partitions based on file size'],
+  mb128: [8, 'Each partition is roughly 128 MB by default'],
+  narrow1: [8, 'Each output partition is derived from exactly one input partition.'],
+  narrow2: [8, 'Data is processed locally within the same executor, so no data movement happens.'],
+  wide1: [8, 'Each output partition depends on data from multiple input partitions.'],
+  wide2: [8, 'Spark must redistribute data across executors, which triggers a shuffle.'],
+  repart: [8, 'repartition reshuffles data, coalesce just merges partitions.'],
+  files: [12, 'Number of output files = number of partitions'],
+  rowNumber: [9, 'row_number Unique sequential number'],
+  rank: [9, 'rank Gaps in ranking'],
+  denseRank: [9, 'dense_rank No gaps'],
+  jvmOnly: [10, 'All logic runs inside the Spark JVM Data never leaves the JVM No serialization'],
+  everyTask: [10, 'This happens for every task (often row by row).'],
+} satisfies Record<string, DocQuote>
+const N = NOTES_EXECUTION
 
 /* ---------- 02: MapReduce (the notes' Reducer 1 example) ---------- */
 const MR_STEPS = ['Map', 'Shuffle', 'Sort', 'Reduce', 'Output']
@@ -19,12 +55,12 @@ export function MapReduceViz() {
   const sorted = st >= 2
   const pairs = sorted ? [...MR_PAIRS].sort((a, b) => a.k.localeCompare(b.k) || a.v - b.v) : MR_PAIRS
   const keyColor = (k: string) => (k === 'Electronics' ? pcolor(0) : pcolor(1))
-  const captions = [
-    'Each mapper reads its local data block from HDFS and emits key-value pairs. No data is sent across the network yet.',
-    "Each mapper sends (over the network) the relevant key-value pairs to the appropriate reducer. This cross-node movement is the shuffle -- and it's usually the most expensive phase.",
-    'Hadoop automatically sorts all the keys so that the reducer function receives keys in sorted order. It also groups all values for the same key together.',
-    'Now, the reducer function runs once per unique key. Electronics [200, 400] sum = 600',
-    'Reducers write their final aggregated results back to HDFS. Each reducer writes one output file (e.g. part-r-00001).',
+  const captions: DocQuote[][] = [
+    [N.mrLocal, N.mrNoNet],
+    [N.mrSend, N.mrExpensive],
+    [N.mrSort, N.mrGroup],
+    [N.mrOnce, N.mrSum],
+    [N.mrWrite, N.mrFile],
   ]
   return (
     <Frame title="Total sales per category, MapReduce style" onReset={s.reset}>
@@ -73,7 +109,7 @@ export function MapReduceViz() {
           </div>
         </div>
       </LayoutGroup>
-      <Note>{captions[st]}</Note>
+      <DocNote q={captions[st]} />
     </Frame>
   )
 }
@@ -125,7 +161,7 @@ export function SparkRunViz() {
           </div>
         ))}
       </div>
-      <Note>{tasks > slots ? 'If Spark has more tasks than cores, it waits and runs them in the next round.' : 'Each executor can run 4 tasks at the same time.So in total, we can run 8 tasks in parallel.'}</Note>
+      <DocNote q={tasks > slots ? N.nextRound : N.eightTasks} />
     </Frame>
   )
 }
@@ -165,7 +201,7 @@ export function LambdaViz() {
           </motion.div>
         )}
       </div>
-      <Note>{mode === 'map' ? 'map does element-wise transformation. No aggregation. For N input elements it will give N output elements' : 'reduce is used for aggregation, like sum, max, product, etc. it produces single value output.'}</Note>
+      <DocNote q={mode === 'map' ? [N.mapElem, N.mapN] : N.reduceAgg} />
     </Frame>
   )
 }
@@ -234,11 +270,8 @@ export function LazyDagViz() {
         <Stat label="Jobs (= actions)" value={shape.jobs} />
         <Stat label="Stages (1 + wide)" value={lastAction >= 0 ? shape.stages : 0} />
       </div>
-      <Note>
-        {lastAction < 0
-          ? 'Dashed boxes are only planned. Transformations are lazy and they build the logical plan. (DAG)'
-          : 'Actions trigger actual execution. Every action creates one job. number of stages = 1 + number of wide transformations.'}
-      </Note>
+      {lastAction < 0 && <Hint>Dashed boxes are only planned. Add an action to run them.</Hint>}
+      <DocNote q={lastAction < 0 ? N.lazyPlan : [N.actionJob, N.stages]} />
     </Frame>
   )
 }
@@ -274,9 +307,8 @@ export function PartitionsViz() {
         <Stat label="Run in parallel" value={cores} />
         <Stat label="Rounds of tasks" value={waves} />
       </div>
-      <Note>
-        {bySize < cores ? 'Small file: the core count wins, so every core still gets a partition.' : 'Big file: Spark divides data into partitions based on file size. Each partition is roughly 128 MB by default.'}
-      </Note>
+      <Hint>{bySize < cores ? 'Small file: the core count wins, so every core still gets a partition.' : 'Big file: the file size wins.'}</Hint>
+      <DocNote q={bySize < cores ? N.formula : [N.bySize, N.mb128]} />
     </Frame>
   )
 }
@@ -323,11 +355,7 @@ export function NarrowWideViz() {
           ))}
         </div>
       </LayoutGroup>
-      <Note>
-        {kind === 'narrow'
-          ? 'Each output partition is derived from exactly one input partition. Data is processed locally within the same executor, so no data movement happens.'
-          : 'Each output partition depends on data from multiple input partitions. Spark must redistribute data across executors, which triggers a shuffle.'}
-      </Note>
+      <DocNote q={kind === 'narrow' ? [N.narrow1, N.narrow2] : [N.wide1, N.wide2]} />
     </Frame>
   )
 }
@@ -372,7 +400,7 @@ export function RepartitionViz() {
           <span key={i} className="flex-1">P{i + 1}</span>
         ))}
       </div>
-      <Note>repartition reshuffles data, coalesce just merges partitions. Number of output files = number of partitions.</Note>
+      <DocNote q={[N.repart, N.files]} />
     </Frame>
   )
 }
@@ -424,13 +452,13 @@ export function WindowViz() {
           </tbody>
         </table>
       </div>
-      <Note>Look at the tied salaries: row_number Unique sequential number, rank Gaps in ranking, dense_rank No gaps.</Note>
+      <DocNote pre="Look at the tied salaries:" q={[N.rowNumber, N.rank, N.denseRank]} />
     </Frame>
   )
 }
 
 /* ---------- 10: Python UDF round trip ---------- */
-const UDF_STEPS = ['Serialize data from the JVM', 'Send it to a Python process', 'Deserialize it in Python', 'Run your Python function', 'Serialize the result in Python', 'Send it back to the JVM', 'Deserialize it again']
+export const UDF_STEPS = ['Serialize data from the JVM', 'Send it to a Python process', 'Deserialize it in Python', 'Run your Python function', 'Serialize the result in Python', 'Send it back to the JVM', 'Deserialize it again']
 export function UdfViz() {
   const [mode, setMode] = useState<'builtin' | 'udf'>('udf')
   const s = useStepper(UDF_STEPS.length, 1100)
@@ -459,7 +487,7 @@ export function UdfViz() {
           )}
         </div>
       </div>
-      <Note>{mode === 'builtin' ? 'All logic runs inside the Spark JVM. Data never leaves the JVM. No serialization.' : UDF_STEPS[s.step] + '. This happens for every task (often row by row).'}</Note>
+      <DocNote q={mode === 'builtin' ? N.jvmOnly : [[10, UDF_STEPS[s.step]] as DocQuote, N.everyTask]} />
     </Frame>
   )
 }

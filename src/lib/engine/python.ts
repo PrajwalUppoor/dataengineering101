@@ -115,6 +115,7 @@ type Node =
   | { k: 'bin'; op: string; l: Node; r: Node }
   | { k: 'unary'; op: string; e: Node }
   | { k: 'cmp'; ops: string[]; items: Node[] }
+  | { k: 'ifelse'; cond: Node; a: Node; b: Node }
 
 class Parser {
   i = 0
@@ -133,6 +134,16 @@ class Parser {
     return t
   }
   expr(): Node {
+    const body = this.orExpr()
+    if (this.is('if')) {
+      this.eat()
+      const cond = this.orExpr()
+      this.eat('else')
+      return { k: 'ifelse', cond, a: body, b: this.expr() }
+    }
+    return body
+  }
+  orExpr(): Node {
     let l = this.and()
     while (this.is('or')) {
       this.eat()
@@ -542,7 +553,11 @@ export class Interpreter {
       const obj = this.evalSql(n.fn.obj)
       return this.call(this.getattr(obj, n.fn.name), n.args.map((a) => this.evalSql(a)), {})
     }
-    if (n.k === 'call' && n.fn.k === 'name') return this.call(this.env.get(n.fn.v.toLowerCase()) ?? this.env.get(n.fn.v), n.args.map((a) => this.evalSql(a)), {})
+    if (n.k === 'call' && n.fn.k === 'name') {
+      const f = this.env.get(n.fn.v.toLowerCase()) ?? this.env.get(n.fn.v)
+      if (f === undefined) throw new EngineError(`Function ${n.fn.v} is not supported in the playground`, 'NotSupported')
+      return this.call(f, n.args.map((a) => this.evalSql(a)), {})
+    }
     return this.eval(n)
   }
 
@@ -611,6 +626,11 @@ export class Interpreter {
 
   eval(n: Node): unknown {
     switch (n.k) {
+      case 'ifelse': {
+        const c = this.eval(n.cond)
+        if (c instanceof Col) throw new EngineError('Use when(...).otherwise(...) for conditions on columns, not Python if/else', 'TypeError')
+        return c ? this.eval(n.a) : this.eval(n.b)
+      }
       case 'num':
         return n.v
       case 'str':

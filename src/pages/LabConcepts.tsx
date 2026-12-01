@@ -46,8 +46,8 @@ export default function LabConcepts() {
       <p className="mt-3 max-w-2xl text-lg text-ink/75">
         {sims} simulators and {exs} practice exercises, one place. Pick a concept, play with it, then jump to the full lesson.
       </p>
-      <div className="mt-8 grid gap-8 lg:grid-cols-[20rem_minmax(0,1fr)]">
-        <aside className="lg:sticky lg:top-24 lg:self-start">
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[20rem_minmax(0,1fr)]">
+        <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
           <div className="flex items-center gap-2 rounded-full bg-white px-4 ring-1 ring-line">
             <Search size={16} className="text-muted" aria-hidden="true" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter concepts" aria-label="Filter concepts" className="h-10 flex-1 bg-transparent text-sm outline-none" />
@@ -59,7 +59,7 @@ export default function LabConcepts() {
               </button>
             ))}
           </div>
-          <ul className="mt-4 max-h-[65vh] space-y-0.5 overflow-y-auto pr-1">
+          <ul className="mt-4 max-h-72 space-y-0.5 overflow-y-auto overscroll-contain pr-1 lg:max-h-[calc(100vh-16rem)]">
             {list.map((e, i) => {
               const newLesson = i === 0 || list[i - 1].num !== e.num
               return (
@@ -71,7 +71,10 @@ export default function LabConcepts() {
                     </div>
                   )}
                   <button
-                    onClick={() => setParams({ item: e.key })}
+                    onClick={() => {
+                      setParams({ item: e.key })
+                      if (window.innerWidth < 1024) setTimeout(() => document.getElementById('lab-item')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
+                    }}
                     aria-current={e.key === sel.key ? 'true' : undefined}
                     className={`flex w-full items-start gap-2 rounded-xl px-2 py-1.5 text-left text-sm ${e.key === sel.key ? 'bg-ink text-white' : 'hover:bg-white'}`}
                   >
@@ -84,7 +87,7 @@ export default function LabConcepts() {
             {!list.length && <li className="p-3 text-sm text-muted">No concept matches "{q}".</li>}
           </ul>
         </aside>
-        <section className="min-w-0">
+        <section id="lab-item" className="min-w-0 scroll-mt-20">
           <AnimatePresence mode="wait">
             <motion.div key={sel.key} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }}>
               <div className="flex flex-wrap items-center gap-3">

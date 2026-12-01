@@ -163,7 +163,7 @@ export function TwinView({ report }: { report: TwinReport }) {
   const memUser = (cfg.executorMemoryGB * 1024 - 300) * 0.4
 
   return (
-    <section className="space-y-4" aria-label="Digital twin">
+    <section className="min-w-0 space-y-4" aria-label="Digital twin">
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
         <Stat label="Jobs (= actions)" value={report.totals.jobs} />
         <Stat label="Stages" value={report.totals.stages} />
@@ -173,8 +173,8 @@ export function TwinView({ report }: { report: TwinReport }) {
         <Stat label="Spilled" value={report.totals.spillMB > 1 ? fmtMB(report.totals.spillMB) : '0'} tone={report.totals.spillMB > 1 ? 'var(--color-bad)' : 'var(--color-good)'} />
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[1.1fr_1fr]">
-        <div className="rounded-2xl bg-white p-4 ring-1 ring-line">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <div className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-line">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="font-display text-base font-bold">Cluster</h3>
             <button className="btn btn-ghost !px-3 !py-1 text-sm" onClick={t === null ? play : () => setT(null)}>
@@ -223,7 +223,7 @@ export function TwinView({ report }: { report: TwinReport }) {
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white p-4 ring-1 ring-line">
+        <div className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-line">
           <h3 className="mb-2 font-display text-base font-bold">Jobs</h3>
           <div className="max-h-64 overflow-auto">
             <table className="w-full text-left text-sm">
@@ -268,7 +268,7 @@ export function TwinView({ report }: { report: TwinReport }) {
           {report.writes.length > 0 && (
             <div className="mt-3 space-y-1">
               {report.writes.map((w, i) => (
-                <p key={i} className="flex items-center gap-1 text-xs">
+                <p key={i} className="flex flex-wrap items-center gap-1 break-all text-xs">
                   <HardDrive size={12} /> <span className="font-mono">{w.path}</span>
                   <span className="text-muted">
                     {w.format}, {w.mode}
@@ -282,7 +282,7 @@ export function TwinView({ report }: { report: TwinReport }) {
       </div>
 
       {job && (
-        <div className="rounded-2xl bg-white p-4 ring-1 ring-line">
+        <div className="min-w-0 rounded-2xl bg-white p-4 ring-1 ring-line">
           <div className="mb-3 flex flex-wrap items-baseline gap-x-3">
             <h3 className="font-display text-base font-bold">
               Job {job.id}: <span className="font-mono text-sm">{job.action}</span>
@@ -304,9 +304,9 @@ export function TwinView({ report }: { report: TwinReport }) {
           {report.warnings.map((w, i) => {
             const m = moduleByNum(w.lesson)
             return (
-              <motion.li key={i} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }} className={`flex gap-3 rounded-xl px-4 py-3 text-sm ${w.level === 'error' ? 'bg-bad/10' : w.level === 'warn' ? 'bg-p2/15' : 'bg-p3/10'}`}>
+              <motion.li key={i} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }} className={`flex flex-wrap gap-x-3 gap-y-1 rounded-xl px-4 py-3 text-sm sm:flex-nowrap ${w.level === 'error' ? 'bg-bad/10' : w.level === 'warn' ? 'bg-p2/15' : 'bg-p3/10'}`}>
                 {w.level === 'tip' ? <Lightbulb size={16} className="mt-0.5 shrink-0 text-p3" /> : <AlertTriangle size={16} className={`mt-0.5 shrink-0 ${w.level === 'error' ? 'text-bad' : 'text-p2'}`} />}
-                <span className="flex-1">
+                <span className="min-w-0 flex-1 break-words">
                   {w.line ? <b>Line {w.line}: </b> : null}
                   {w.text}
                 </span>

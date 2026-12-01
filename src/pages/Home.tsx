@@ -154,11 +154,11 @@ export default function Home() {
           The course, in order
         </h2>
         <p className="mt-2 max-w-2xl text-muted">The lessons follow the order of the course documents. Each one builds on the previous.</p>
-        <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
           {tracks.map((t) => {
             const done = t.modules.filter((n) => p.completed.includes(n)).length
             return (
-              <div key={t.id}>
+              <div key={t.id} className="min-w-0">
                 <div className="flex items-baseline justify-between">
                   <h3 className="text-xl font-bold">{t.title}</h3>
                   <span className="text-sm text-muted">

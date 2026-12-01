@@ -1,19 +1,17 @@
 import { useRef } from 'react'
 import { highlight } from '../ui'
 
-/** Lightweight code editor: a transparent textarea over a highlighted <pre>. Ctrl/⌘+Enter runs. */
+/**
+ * Lightweight code editor: a transparent textarea over a highlighted copy of the code.
+ * Long lines wrap (so nothing is hidden sideways); line numbers sit on each logical line.
+ * Ctrl/⌘+Enter runs, Tab inserts four spaces.
+ */
 export function CodeEditor({ value, onChange, onRun, errorLine, height = '24rem', label = 'PySpark script' }: { value: string; onChange: (v: string) => void; onRun?: () => void; errorLine?: number; height?: string; label?: string }) {
   const ta = useRef<HTMLTextAreaElement>(null)
-  const pre = useRef<HTMLPreElement>(null)
-  const gutter = useRef<HTMLDivElement>(null)
+  const view = useRef<HTMLDivElement>(null)
   const lines = value.split('\n')
   const sync = () => {
-    if (!ta.current) return
-    if (pre.current) {
-      pre.current.scrollTop = ta.current.scrollTop
-      pre.current.scrollLeft = ta.current.scrollLeft
-    }
-    if (gutter.current) gutter.current.scrollTop = ta.current.scrollTop
+    if (ta.current && view.current) view.current.scrollTop = ta.current.scrollTop
   }
   const onKey = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
@@ -25,42 +23,35 @@ export function CodeEditor({ value, onChange, onRun, errorLine, height = '24rem'
       e.preventDefault()
       const el = e.currentTarget
       const { selectionStart: a, selectionEnd: b } = el
-      const next = value.slice(0, a) + '    ' + value.slice(b)
-      onChange(next)
+      onChange(value.slice(0, a) + '    ' + value.slice(b))
       requestAnimationFrame(() => el.setSelectionRange(a + 4, a + 4))
     }
   }
-  const shared = 'm-0 whitespace-pre p-4 font-mono text-[0.82rem] leading-[1.6rem]'
+  // identical text metrics on both layers keep the caret aligned with the highlighted text
+  const text = 'font-mono text-[0.82rem] leading-[1.6rem] whitespace-pre-wrap break-words [overflow-wrap:anywhere] [tab-size:4]'
   return (
-    <div className="flex overflow-hidden rounded-2xl bg-ink ring-1 ring-ink" style={{ height }}>
-      <div ref={gutter} className="w-11 shrink-0 select-none overflow-hidden border-r border-white/10 py-4 text-right font-mono text-[0.75rem] leading-[1.6rem] text-[#6E74A3]" aria-hidden="true">
-        {lines.map((_, i) => (
-          <div key={i} className={`pr-2 ${errorLine === i + 1 ? 'bg-bad/40 text-white' : ''}`}>
-            {i + 1}
+    <div className="relative min-w-0 overflow-hidden rounded-2xl bg-ink ring-1 ring-ink" style={{ height }}>
+      <div ref={view} className="pointer-events-none absolute inset-0 overflow-hidden py-4 pr-4 [scrollbar-gutter:stable]" aria-hidden="true">
+        {lines.map((l, i) => (
+          <div key={i} className={`flex ${errorLine === i + 1 ? 'bg-bad/25' : ''}`}>
+            <span className={`w-12 shrink-0 select-none pr-3 text-right font-mono text-[0.75rem] leading-[1.6rem] ${errorLine === i + 1 ? 'text-white' : 'text-[#6E74A3]'}`}>{i + 1}</span>
+            <span className={`min-w-0 flex-1 text-[#E6E8F5] ${text}`}>{l ? highlight(l) : ' '}</span>
           </div>
         ))}
+        <div className="h-8" />
       </div>
-      <div className="relative min-w-0 flex-1">
-        <pre ref={pre} className={`${shared} pointer-events-none absolute inset-0 overflow-hidden text-[#E6E8F5]`} aria-hidden="true">
-          {lines.map((l, i) => (
-            <div key={i} className={errorLine === i + 1 ? '-mx-4 bg-bad/25 px-4' : ''}>
-              {l ? highlight(l) : ' '}
-            </div>
-          ))}
-        </pre>
-        <textarea
-          ref={ta}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          onScroll={sync}
-          onKeyDown={onKey}
-          spellCheck={false}
-          autoCapitalize="off"
-          autoCorrect="off"
-          aria-label={label}
-          className={`${shared} absolute inset-0 h-full w-full resize-none overflow-auto bg-transparent text-transparent caret-white outline-none selection:bg-white/25`}
-        />
-      </div>
+      <textarea
+        ref={ta}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        onScroll={sync}
+        onKeyDown={onKey}
+        spellCheck={false}
+        autoCapitalize="off"
+        autoCorrect="off"
+        aria-label={label}
+        className={`absolute inset-0 h-full w-full resize-none overflow-y-auto overflow-x-hidden [scrollbar-gutter:stable] bg-transparent py-4 pl-12 pr-4 text-transparent caret-white outline-none selection:bg-white/25 focus-visible:ring-2 focus-visible:ring-p1 ${text}`}
+      />
     </div>
   )
 }

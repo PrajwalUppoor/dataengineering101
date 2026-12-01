@@ -56,13 +56,13 @@ export default function Playground() {
           <h1 className="text-[clamp(2rem,4.5vw,3rem)] font-extrabold">Playground</h1>
           <p className="mt-1 max-w-2xl text-ink/75">Write PySpark, press Run, and watch the digital twin execute it. Code from the course demos works as-is.</p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto">
           <label className="sr-only" htmlFor="example">
             Load an example
           </label>
           <select
             id="example"
-            className="h-10 rounded-full bg-white px-4 text-sm ring-1 ring-line"
+            className="h-10 w-full min-w-0 max-w-full rounded-full bg-white px-4 text-sm ring-1 ring-line sm:w-64"
             value=""
             onChange={(e) => {
               const ex = EXAMPLES.find((x) => x.id === e.target.value)
@@ -88,18 +88,18 @@ export default function Playground() {
         </div>
       </div>
 
-      <div className="mt-5 grid gap-4 xl:grid-cols-[minmax(0,1fr)_19rem]">
-        <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-          <CodeEditor value={code} onChange={setCode} onRun={() => run()} errorLine={res?.error?.line} height="26rem" />
-          <Console output={res?.output ?? []} ran={!!res} height="26rem" />
+      <div className="mt-5 grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_19rem]">
+        <div className="grid min-w-0 grid-cols-1 gap-4 2xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          <CodeEditor value={code} onChange={setCode} onRun={() => run()} errorLine={res?.error?.line} height="min(28rem, 70vh)" />
+          <Console output={res?.output ?? []} ran={!!res} height="min(22rem, 60vh)" />
         </div>
-        <aside className="space-y-4">
+        <aside className="min-w-0 space-y-4">
           <ClusterPanel cfg={cfg} onChange={setCfg} />
           <DatasetBrowser onInsert={(snip) => setCode((c) => `${c.trimEnd()}\n${snip}\n`)} />
         </aside>
       </div>
 
-      <div className="mt-8">
+      <div className="mt-8 min-w-0">
         <h2 className="mb-3 text-2xl font-bold">Digital twin</h2>
         {res ? <TwinView report={res.report} /> : <p className="rounded-2xl bg-white p-6 text-muted ring-1 ring-line">Run the script to see its jobs, stages and tasks on the simulated cluster.</p>}
       </div>
