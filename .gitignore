@@ -1,0 +1,9 @@
+node_modules
+dist
+.remember
+*.log
+.DS_Store
+.vite
+coverage
+.playwright-mcp
+*.tsbuildinfo

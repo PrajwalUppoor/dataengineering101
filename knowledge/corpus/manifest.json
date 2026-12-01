@@ -1,0 +1,127 @@
+[
+  {
+    "num": 1,
+    "file": "01_Big_Data_History_and_Evolution.pdf",
+    "chars": 10105
+  },
+  {
+    "num": 2,
+    "file": "02_Introduction_to_Map-Reduce.pdf",
+    "chars": 5295
+  },
+  {
+    "num": 3,
+    "file": "03_HDFS_vs_Cloud_Data_Storage.pdf",
+    "chars": 7462
+  },
+  {
+    "num": 4,
+    "file": "04_Introduction_to_Spark.pdf",
+    "chars": 7518
+  },
+  {
+    "num": 5,
+    "file": "05_What_is_Docker.pdf",
+    "chars": 2591
+  },
+  {
+    "num": 6,
+    "file": "06_lambda__map_and_reduce_functions_(python).pdf",
+    "chars": 1937
+  },
+  {
+    "num": 7,
+    "file": "07_Introduction_to_RDD.pdf",
+    "chars": 4032
+  },
+  {
+    "num": 8,
+    "file": "08_Spark_Internals.pdf",
+    "chars": 11299
+  },
+  {
+    "num": 9,
+    "file": "09_DataFrame_API_Transformations.pdf",
+    "chars": 26509
+  },
+  {
+    "num": 10,
+    "file": "10_Important_terminologies_in_Spark.pdf",
+    "chars": 8737
+  },
+  {
+    "num": 11,
+    "file": "11_Spark_SQL__Managed_vs_External_Tables.pdf",
+    "chars": 4311
+  },
+  {
+    "num": 12,
+    "file": "12_DataFrame_Writer_API_and_Partition_Pruning.pdf",
+    "chars": 4597
+  },
+  {
+    "num": 13,
+    "file": "13_Initial_number_of_partitions.pdf",
+    "chars": 1397
+  },
+  {
+    "num": 14,
+    "file": "14_Cache_and_Persist.pdf",
+    "chars": 4188
+  },
+  {
+    "num": 15,
+    "file": "15_Join_Strategies_.pdf",
+    "chars": 4067
+  },
+  {
+    "num": 16,
+    "file": "16_Sort_Aggregate_vs_Hash_Aggregate.pdf",
+    "chars": 2521
+  },
+  {
+    "num": 17,
+    "file": "17_Catalyst_Optimizer_in_Apache_Spark_(SQL_Engine).pdf",
+    "chars": 4383
+  },
+  {
+    "num": 18,
+    "file": "18_AQE_(Adaptive_Query_Execution).pdf",
+    "chars": 6334
+  },
+  {
+    "num": 19,
+    "file": "19_Number_of_executors_and_dynamic_resource_allocation.pdf",
+    "chars": 13376
+  },
+  {
+    "num": 20,
+    "file": "20_spark-submit_.pdf",
+    "chars": 4542
+  },
+  {
+    "num": 21,
+    "file": "21_Working_with_json_and_schema_evolution.pdf",
+    "chars": 3821
+  },
+  {
+    "num": 22,
+    "file": "22_Parquet_File_Format_and_schema_evolution.pdf",
+    "chars": 6268
+  },
+  {
+    "num": 23,
+    "file": "23_Delta_lake_(vs_data_lake).pdf",
+    "chars": 11246
+  },
+  {
+    "num": 24,
+    "file": "24_Spark_Architecture_on_YARN_.pdf",
+    "chars": 5967
+  },
+  {
+    "num": 25,
+    "file": "25_Memory_Management_in_Spark.pdf",
+    "chars": 13687
+  }
+]
