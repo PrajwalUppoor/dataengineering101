@@ -1,13 +1,15 @@
 import { motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Check, Clock, Layers, ListChecks } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, Check, Clock, Layers, ListChecks } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
-import { moduleBySlug, modules, trackOf } from '../content'
+import { isResearch, moduleBySlug, modules, trackOf } from '../content'
 import type { Flashcard } from '../content/types'
 import { progress, useProgress } from '../lib/progress'
 import { CodeBlock, DataTable, SourceBadge, pcolor } from '../components/ui'
 import { VIZ } from '../components/viz'
 import { Exercise } from '../components/Exercise'
+import { SqlLab } from '../components/SqlLab'
+import { PyLab } from '../components/PyLab'
 import NotFound from './NotFound'
 
 function MiniCard({ card, i }: { card: Flashcard; i: number }) {
@@ -106,7 +108,13 @@ export default function Lesson() {
             <h1 className="mt-4 text-[clamp(2.1rem,4.5vw,3.4rem)] font-extrabold">{m.title}</h1>
             <p className="mt-4 text-xl leading-relaxed text-ink/80">{m.summary}</p>
             <div className="mt-4">
-              <SourceBadge file={m.file} />
+              {isResearch(m) ? (
+                <span className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl bg-white px-3 py-1.5 text-[0.8rem] text-muted ring-1 ring-line" title="Everything in this lesson is quoted from our research note, which cites these books by chapter and section">
+                  <BookOpen size={14} aria-hidden="true" /> From our research notes on: {m.books!.join('; ')}
+                </span>
+              ) : (
+                <SourceBadge file={m.file} />
+              )}
             </div>
           </header>
 
@@ -115,6 +123,7 @@ export default function Lesson() {
             return (
               <section key={i} id={`s${i}`} className="mt-14 scroll-mt-24">
                 <h2 className="max-w-3xl text-[1.75rem] font-bold">{s.heading}</h2>
+                {s.cite && <p className="mt-1 max-w-3xl text-sm text-muted">Source: {s.cite}</p>}
                 {s.points.length > 0 && (
                   <ul className="mt-5 max-w-3xl space-y-3">
                     {s.points.map((pt, j) => (
@@ -142,6 +151,8 @@ export default function Lesson() {
                 )}
                 {Viz && <Viz />}
                 {s.exercise && <Exercise ex={s.exercise} seed={m.num * 10 + i} />}
+                {s.lab && <SqlLab lab={s.lab} />}
+                {s.pylab && <PyLab lab={s.pylab} />}
               </section>
             )
           })}

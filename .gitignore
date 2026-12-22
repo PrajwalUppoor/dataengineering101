@@ -7,3 +7,6 @@ dist
 coverage
 .playwright-mcp
 *.tsbuildinfo
+.venv-research
+.venv-research-*
+.cache/

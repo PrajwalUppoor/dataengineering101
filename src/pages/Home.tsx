@@ -106,7 +106,7 @@ export default function Home() {
             Learn Spark by watching data move.
           </h1>
           <p className="mt-5 max-w-[34rem] text-lg text-ink/75">
-            25 lessons built only from your course notes, from Big Data basics to Delta Lake and memory tuning. Every concept has a simulator or exercise to play with, then flashcards, a quiz and short reels with music.
+            {modules.length} lessons: 25 built only from your course notes, from Big Data basics to Delta Lake and memory tuning, plus 23 tools and Python lessons from our cited research notes, with SQL and Python labs you can run. Every concept has a simulator or exercise to play with, then flashcards, a quiz and short reels with music.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link to={`/learn/${next.slug}`} className="btn btn-primary !px-6 !py-3 text-base">

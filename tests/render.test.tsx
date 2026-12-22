@@ -37,7 +37,8 @@ describe('every lesson renders with its simulators', () => {
     expect(screen.getByRole('heading', { level: 1, name: m.title })).toBeTruthy()
     expect(document.body.textContent).toContain(m.sections[0].points[0] ?? m.summary)
     const vizCount = m.sections.filter((s) => s.viz).length
-    expect(document.querySelectorAll('figure').length).toBe(vizCount)
+    const labCount = m.sections.filter((s) => s.lab).length + m.sections.filter((s) => s.pylab).length
+    expect(document.querySelectorAll('figure').length).toBe(vizCount + labCount)
   })
 })
 

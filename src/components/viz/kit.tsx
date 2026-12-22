@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 
@@ -171,3 +171,35 @@ export function Pill({ children, color = 'var(--color-ink)', className = '' }: {
   )
 }
 
+
+/** Small animated result table used by the research-lesson simulators. */
+export function MiniTable({ columns, rows, highlight }: { columns: string[]; rows: (string | number | null)[][]; highlight?: (r: (string | number | null)[]) => boolean }) {
+  return (
+    <table className="w-full border-collapse text-left font-mono text-sm">
+      <thead>
+        <tr className="text-muted">
+          {columns.map((c) => <th key={c} className="px-2 py-1 font-semibold">{c}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        <AnimatePresence initial={false}>
+          {rows.map((r) => (
+            <motion.tr key={r.join('|')} layout initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 12 }} className={`border-t border-line ${highlight?.(r) ? 'bg-p4/20' : ''}`}>
+              {r.map((c, j) => <td key={j} className={`px-2 py-1 ${c === null ? 'italic text-muted' : ''}`}>{c === null ? 'NULL' : c}</td>)}
+            </motion.tr>
+          ))}
+        </AnimatePresence>
+      </tbody>
+    </table>
+  )
+}
+
+/** FNV-1a 32-bit hash: a deterministic stand-in where a simulator needs a hash (never shown as a real system's hash). */
+export function fnv1a(s: string): number {
+  let h = 0x811c9dc5
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i)
+    h = Math.imul(h, 0x01000193) >>> 0
+  }
+  return h >>> 0
+}

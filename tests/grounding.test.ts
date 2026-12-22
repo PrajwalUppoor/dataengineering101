@@ -7,10 +7,11 @@
 import { describe, expect, it } from 'vitest'
 import { existsSync } from 'node:fs'
 import path from 'node:path'
-import { modules } from '../src/content'
+import { isResearch, modules } from '../src/content'
+import { RESEARCH_DOCS } from '../src/content/research'
 import { FACTS } from '../src/lib/facts'
 import { normalize } from '../src/lib/normalize'
-import { isGrounded, PDF_DIR } from './corpus'
+import { isGrounded, KNOWLEDGE_DIR, PDF_DIR } from './corpus'
 
 const MIN_FACT_CHARS = 8
 
@@ -22,10 +23,12 @@ function claimsOf(m: (typeof modules)[number]): Claim[] {
     if (text !== undefined) c.push({ where, text, minLen })
   }
   add('summary', m.summary)
+  m.books?.forEach((b, i) => add(`book[${i}]`, b))
   m.sections.forEach((s, i) => {
     s.points.forEach((p, j) => add(`section[${i}] "${s.heading}" point[${j}]`, p))
     add(`section[${i}] code`, s.code)
     add(`section[${i}] callout`, s.callout)
+    add(`section[${i}] cite`, s.cite, 4)
     s.table?.rows.forEach((r, j) => r.forEach((cell, k) => add(`section[${i}] table[${j}][${k}]`, cell, 1)))
     const ex = s.exercise
     if (ex?.kind === 'sort') ex.items.forEach((it, j) => add(`section[${i}] sort item[${j}]`, it.text, 4))
@@ -42,13 +45,24 @@ function claimsOf(m: (typeof modules)[number]): Claim[] {
 }
 
 describe('course structure', () => {
-  it('has one module for each of the 25 source PDFs', () => {
-    expect(modules.map((m) => m.num)).toEqual(Array.from({ length: 25 }, (_, i) => i + 1))
+  const pdfModules = modules.filter((m) => !isResearch(m))
+  const researchModules = modules.filter(isResearch)
+
+  it('has one module for each of the 25 source PDFs, then the research lessons, numbered without gaps', () => {
+    expect(pdfModules.map((m) => m.num)).toEqual(Array.from({ length: 25 }, (_, i) => i + 1))
+    expect(modules.map((m) => m.num)).toEqual(Array.from({ length: modules.length }, (_, i) => i + 1))
   })
 
-  it.each(modules.map((m) => [m.num, m] as const))('module %i points at an existing PDF', (_n, m) => {
+  it.each(pdfModules.map((m) => [m.num, m] as const))('module %i points at an existing PDF', (_n, m) => {
     expect(existsSync(path.join(PDF_DIR, m.file))).toBe(true)
     expect(m.file.startsWith(String(m.num).padStart(2, '0') + '_')).toBe(true)
+  })
+
+  it.each(researchModules.map((m) => [m.num, m] as const))('research module %i points at its research note and cites every section', (_n, m) => {
+    expect(m.file).toBe(RESEARCH_DOCS[m.num])
+    expect(existsSync(path.join(KNOWLEDGE_DIR, m.file))).toBe(true)
+    expect(m.books!.length).toBeGreaterThanOrEqual(1)
+    m.sections.forEach((s) => expect(s.cite, `section "${s.heading}" has no citation`).toBeTruthy())
   })
 
   it('has unique slugs', () => {

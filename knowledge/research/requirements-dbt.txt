@@ -1,0 +1,3 @@
+# Separate venv (Python 3.12) for dbt examples: uv venv --python 3.12 .venv-research-dbt
+dbt-core>=1.12
+dbt-duckdb>=1.12

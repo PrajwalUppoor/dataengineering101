@@ -1,0 +1,7 @@
+# Separate venv (Python 3.12) for Spark examples: uv venv --python 3.12 .venv-research-spark
+# PySpark needs a JDK; we install a private one inside the venv (no system install):
+#   .venv-research-spark/Scripts/python -c "import jdk; jdk.install('17', path='.venv-research-spark/jdk')"
+# Spark examples avoid file/table writes: on Windows those need Hadoop winutils (HADOOP_HOME).
+pyspark[sql,connect]>=4.3
+pandas<3          # PySpark 4.3 warns it does not fully support pandas 3 (assertDataFrameEqual breaks)
+install-jdk>=1.1

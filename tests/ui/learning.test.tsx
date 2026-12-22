@@ -201,7 +201,7 @@ describe('lessons and navigation', () => {
     expect(screen.getByText('50 XP')).toBeTruthy()
     unmount()
     renderAt('/')
-    expect(screen.getByText('1 of 25 lessons')).toBeTruthy()
+    expect(screen.getByText(`1 of ${modules.length} lessons`)).toBeTruthy()
     expect(screen.getByRole('link', { name: /Continue: 1\. Big Data History/ })).toBeTruthy()
   })
 

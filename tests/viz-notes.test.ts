@@ -14,10 +14,15 @@ import { NOTES_STORAGE } from '../src/components/viz/Storage'
 import { NOTES_EXECUTION, UDF_STEPS } from '../src/components/viz/Execution'
 import { NOTES_OPTIMIZE } from '../src/components/viz/Optimize'
 import { NOTES_PLATFORM, SUBMIT_STEP_QUOTES, YARN } from '../src/components/viz/Platform'
+import { NOTES_RESEARCH } from '../src/components/viz/Research'
+import { NOTES_CORTEX, NOTES_DBT, NOTES_MODELLING, NOTES_SNOWFLAKE } from '../src/components/viz/ResearchModelling'
+import { NOTES_AIRFLOW, NOTES_DATABRICKS, NOTES_ICEBERG, NOTES_SPARK4 } from '../src/components/viz/ResearchStreaming'
+import { NOTES_ADF, NOTES_ADO, NOTES_AI, NOTES_GLUE, NOTES_K8S, NOTES_TF } from '../src/components/viz/ResearchCloud'
+import { NOTES_BOTO3, NOTES_DESIGN, NOTES_MEM, NOTES_OPT, NOTES_PANDAS, NOTES_PYNATIVE, NOTES_SFLOAD } from '../src/components/viz/ResearchPython'
 import { normalize } from '../src/lib/normalize'
 import { ROOT, isGrounded } from './corpus'
 
-const tables = { NOTES_FOUNDATIONS, NOTES_DATAFRAMES, NOTES_TUNING, NOTES_PRODUCTION, NOTES_STORAGE, NOTES_EXECUTION, NOTES_OPTIMIZE, NOTES_PLATFORM }
+const tables = { NOTES_FOUNDATIONS, NOTES_DATAFRAMES, NOTES_TUNING, NOTES_PRODUCTION, NOTES_STORAGE, NOTES_EXECUTION, NOTES_OPTIMIZE, NOTES_PLATFORM, NOTES_RESEARCH, NOTES_MODELLING, NOTES_DBT, NOTES_SNOWFLAKE, NOTES_CORTEX, NOTES_AIRFLOW, NOTES_ICEBERG, NOTES_SPARK4, NOTES_DATABRICKS, NOTES_GLUE, NOTES_ADF, NOTES_ADO, NOTES_K8S, NOTES_TF, NOTES_AI, NOTES_PYNATIVE, NOTES_BOTO3, NOTES_PANDAS, NOTES_SFLOAD, NOTES_OPT, NOTES_MEM, NOTES_DESIGN }
 const lists: Record<string, (readonly [number, string])[]> = {
   UDF_STEPS: UDF_STEPS.map((t) => [10, t] as const),
   YARN_STEPS: YARN.map((y) => [24, y.d] as const),

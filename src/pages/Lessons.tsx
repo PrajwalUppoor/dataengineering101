@@ -8,7 +8,7 @@ export default function Lessons() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <h1 className="text-[clamp(2.2rem,5vw,3.4rem)] font-extrabold">Lessons</h1>
-      <p className="mt-3 max-w-2xl text-lg text-ink/75">Each lesson is one course document, explained with its own simulator. Facts are quoted from the document, so you can trust what you memorise.</p>
+      <p className="mt-3 max-w-2xl text-lg text-ink/75">Each lesson is one course document, explained with its own simulator. Facts are quoted from the document, so you can trust what you memorise. The tools lessons quote our research notes, which cite the O'Reilly books they come from.</p>
       {tracks.map((t) => (
         <section key={t.id} className="mt-12" aria-labelledby={`t-${t.id}`}>
           <div className="flex items-center gap-3">

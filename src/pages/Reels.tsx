@@ -278,7 +278,7 @@ export default function Reels() {
                 ))}
               </div>
               <h1 className="mt-6 font-display text-4xl font-extrabold">{REELS.length} reels, one idea each</h1>
-              <p className="mt-3 text-white/70">Each reel reveals lines straight from the course notes. Swipe up for the next one.</p>
+              <p className="mt-3 text-white/70">Each reel reveals lines straight from the course and research notes. Swipe up for the next one.</p>
               <button onClick={() => start(true)} className="btn mt-7 w-full justify-center bg-white !py-3 text-base text-ink">
                 <Play size={18} /> Start with music
               </button>

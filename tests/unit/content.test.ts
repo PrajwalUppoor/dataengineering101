@@ -9,8 +9,8 @@ import { normalize } from '../../src/lib/normalize'
 import { search } from '../../src/components/CommandPalette'
 
 describe('tracks', () => {
-  it('cover lessons 1-25 exactly once, in order', () => {
-    expect(tracks.flatMap((t) => t.modules)).toEqual(Array.from({ length: 25 }, (_, i) => i + 1))
+  it('cover every lesson exactly once, in order', () => {
+    expect(tracks.flatMap((t) => t.modules)).toEqual(Array.from({ length: modules.length }, (_, i) => i + 1))
   })
   it('have unique ids and colours', () => {
     expect(new Set(tracks.map((t) => t.id)).size).toBe(tracks.length)

@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Check, Quote, RotateCcw, Shuffle, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { moduleBySlug, modules, trackOf } from '../content'
+import { moduleBySlug, modules, sourceLabel, trackOf } from '../content'
 import type { QuizQuestion } from '../content/types'
 import { shuffle } from '../lib/music'
 import { progress, useProgress } from '../lib/progress'
@@ -166,7 +166,7 @@ function Runner({ title, questions, quizKey, onRestart }: { title: string; quest
                   <Quote size={18} className="mt-1 shrink-0 text-p5" aria-hidden="true" />
                   <div>
                     <p className="leading-relaxed">{q.evidence}</p>
-                    <p className="mt-2 text-sm text-white/55">{q.file.replace(/\.pdf$/, '').replace(/_+/g, ' ')}</p>
+                    <p className="mt-2 text-sm text-white/55">{q.file}</p>
                   </div>
                 </div>
                 <button onClick={next} className="btn mt-5 bg-white text-ink hover:bg-canvas">
@@ -189,8 +189,8 @@ export default function Quiz() {
   const m = slug ? moduleBySlug(slug) : undefined
 
   const questions = useMemo(() => {
-    if (m) return build(m.quiz.map((q) => ({ q, num: m.num, file: m.file })))
-    if (mixed) return build(shuffle(modules.flatMap((x) => x.quiz.map((q) => ({ q, num: x.num, file: x.file })))).slice(0, 10))
+    if (m) return build(m.quiz.map((q) => ({ q, num: m.num, file: sourceLabel(m) })))
+    if (mixed) return build(shuffle(modules.flatMap((x) => x.quiz.map((q) => ({ q, num: x.num, file: sourceLabel(x) })))).slice(0, 10))
     return []
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [m, mixed, run])
@@ -212,14 +212,14 @@ export default function Quiz() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <h1 className="text-[clamp(2.2rem,5vw,3.4rem)] font-extrabold">Quiz</h1>
-      <p className="mt-3 max-w-2xl text-lg text-ink/75">Every answer is shown with the exact line from the course notes that proves it.</p>
+      <p className="mt-3 max-w-2xl text-lg text-ink/75">Every answer is shown with the exact line from the course notes or research notes that proves it.</p>
       <button onClick={() => { setMixed(true); setRun((r) => r + 1) }} className="mt-8 flex w-full items-center gap-5 rounded-[28px] bg-ink p-6 text-left text-white hover:bg-ink-2">
         <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white/10">
           <Shuffle size={24} />
         </span>
         <span className="min-w-0">
           <span className="block font-display text-2xl font-bold">Mixed quiz</span>
-          <span className="text-white/70">10 random questions from all 25 lessons{p.quizBest.mixed !== undefined ? `. Best: ${p.quizBest.mixed}/10` : ''}</span>
+          <span className="text-white/70">10 random questions from all {modules.length} lessons{p.quizBest.mixed !== undefined ? `. Best: ${p.quizBest.mixed}/10` : ''}</span>
         </span>
         <ArrowRight className="ml-auto shrink-0" />
       </button>

@@ -1,0 +1,16 @@
+pydantic>=2.12
+boto3>=1.40
+moto[s3,sqs,sns,sts,secretsmanager,ssm,glue,stepfunctions,events,dynamodb,lambda]>=5.1
+pandas>=3.0
+pyarrow>=17
+numpy
+snowflake-connector-python[pandas]>=5.4
+snowflake-sqlalchemy>=2.1
+duckdb>=1.4
+cryptography
+orjson>=3.10
+msgpack>=1.1
+setuptools>=68
+pyiceberg[sql-sqlite,pyarrow,pyiceberg-core]>=0.12
+confluent-kafka>=2.6
+deltalake>=1.7

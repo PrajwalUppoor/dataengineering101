@@ -1,0 +1,2 @@
+# Separate venv: snowpark pins snowflake-connector-python<5 and pyarrow<24
+snowflake-snowpark-python[pandas]>=1.60
