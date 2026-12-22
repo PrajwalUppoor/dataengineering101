@@ -1,4 +1,5 @@
 import type { Module } from '../types'
+import { ICEBERG_COMMIT, ICEBERG_EXPIRY } from './engine-labs'
 
 export const iceberg: Module = {
   num: 33,
@@ -42,6 +43,7 @@ export const iceberg: Module = {
     },
     {
       heading: 'Write and read lifecycle',
+      pylab: ICEBERG_COMMIT,
       cite: 'ICE ch3 §Writing Queries in Apache Iceberg, §Insert the Query, §Merge Query',
       points: [
         'If another writer committed first, the swap fails and the writer retries on the new state (optimistic concurrency).',
@@ -101,6 +103,7 @@ export const iceberg: Module = {
     },
     {
       heading: 'Compaction and snapshot expiry',
+      pylab: ICEBERG_EXPIRY,
       cite: 'ICE ch4 §Compaction, §File Size and Row Group Size, §Compaction Strategies; ICEA §10.1–10.2',
       points: [
         'Each file costs open, read and close plus metadata. Streaming ingestion creates many tiny files.',

@@ -1,4 +1,5 @@
 import type { Module } from '../types'
+import { SPARK_STAGES, SPARK_PIPELINE } from './engine-labs'
 
 export const spark4: Module = {
   num: 34,
@@ -11,6 +12,7 @@ export const spark4: Module = {
   sections: [
     {
       heading: "Spark's execution model",
+      pylab: SPARK_STAGES,
       cite: 'HPS2 ch2 §Lazy Evaluation, §Wide Versus Narrow Dependencies, §Stages; ch7 §The Special Case of coalesce',
       points: [
         'Transformations build a plan. Nothing runs until an action (count, collect, a write).',
@@ -124,6 +126,7 @@ assert v.select(F.expr("variant_get(payload, '$.customer.tier', 'string')")).fir
     },
     {
       heading: 'New ways to run Spark',
+      pylab: SPARK_PIPELINE,
       cite: 'HPS2 ch2 §Spark Connect; ch4 §General',
       points: [
         'A thin client sends logical plans to a remote Spark server.',

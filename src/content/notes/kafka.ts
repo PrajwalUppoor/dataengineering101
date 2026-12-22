@@ -1,4 +1,5 @@
 import type { Module } from '../types'
+import { KAFKA_OFFSETS, KAFKA_COMPACTION } from './engine-labs'
 
 export const kafka: Module = {
     num: 31,
@@ -71,6 +72,7 @@ export const kafka: Module = {
       },
       {
         heading: 'Offsets and delivery semantics',
+        pylab: KAFKA_OFFSETS,
         cite: 'KTDG ch4 §Commits and Offsets',
         viz: 'kafka-offsets',
         points: [
@@ -104,6 +106,7 @@ export const kafka: Module = {
       },
       {
         heading: 'Reliability and retention',
+        pylab: KAFKA_COMPACTION,
         cite: 'KTDG ch7 §Using Producers in a Reliable System',
         points: [
           'A record is "committed" once every ISR has it.',
