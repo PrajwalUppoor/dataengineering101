@@ -1,9 +1,10 @@
 import { AlertTriangle, Info, Terminal } from 'lucide-react'
+import type { Ref } from 'react'
 import type { OutputBlock } from '../../lib/engine/frame'
 
-export function Console({ output, ran, height = '24rem' }: { output: OutputBlock[]; ran: boolean; height?: string }) {
+export function Console({ output, ran, height = '24rem', ref }: { output: OutputBlock[]; ran: boolean; height?: string; ref?: Ref<HTMLDivElement> }) {
   return (
-    <div className="flex flex-col overflow-hidden rounded-2xl bg-[#0F1226] ring-1 ring-ink" style={{ height }} role="log" aria-label="Output" aria-live="polite">
+    <div ref={ref} className="flex flex-col overflow-hidden rounded-2xl bg-[#0F1226] ring-1 ring-ink" style={{ height }} role="log" aria-label="Output" aria-live="polite">
       <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2 text-xs font-semibold text-white/60">
         <Terminal size={13} /> Output
       </div>

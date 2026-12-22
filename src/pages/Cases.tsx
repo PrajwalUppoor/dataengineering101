@@ -1,10 +1,11 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, CircleDashed, Eye, Lightbulb, Loader2, Play, RotateCcw, Trophy, X } from 'lucide-react'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { CodeEditor } from '../components/lab/CodeEditor'
 import { Console } from '../components/lab/Console'
 import { DatasetBrowser } from '../components/lab/DatasetBrowser'
+import { reveal } from '../lib/reveal'
 import { LabNav } from '../components/lab/LabNav'
 import { TwinView } from '../components/lab/TwinView'
 import { CodeBlock, pcolor } from '../components/ui'
@@ -82,6 +83,14 @@ export function CaseDetail() {
   const [showSol, setShowSol] = useState(false)
   const [busy, setBusy] = useState(false)
 
+  const consoleRef = useRef<HTMLDivElement>(null)
+  const verdictRef = useRef<HTMLDivElement>(null)
+
+  // both results sit below the editor on most screens; the verdict mounts after the run
+  useEffect(() => {
+    if (checks) reveal(verdictRef.current)
+  }, [checks])
+
   useEffect(() => {
     if (c) localStorage.setItem(key, code)
   }, [code, key, c])
@@ -90,6 +99,7 @@ export function CaseDetail() {
     (andCheck: boolean) => {
       if (!c) return
       setBusy(true)
+      if (!andCheck) reveal(consoleRef.current)
       setTimeout(() => {
         const r = runScript(code, clusterFor(c))
         setRes(r)
@@ -193,12 +203,12 @@ export function CaseDetail() {
           </div>
           <div className="grid grid-cols-1 gap-4 2xl:grid-cols-2">
             <CodeEditor value={code} onChange={setCode} onRun={() => run(false)} errorLine={res?.error?.line} height="min(26rem, 70vh)" />
-            <Console output={res?.output ?? []} ran={!!res} height="min(20rem, 60vh)" />
+            <Console ref={consoleRef} output={res?.output ?? []} ran={!!res} height="min(20rem, 60vh)" />
           </div>
 
           <AnimatePresence>
             {checks && (
-              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className={`rounded-3xl p-5 ring-2 ${allOk ? 'bg-good/10 ring-good' : 'bg-white ring-line'}`}>
+              <motion.div ref={verdictRef} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className={`rounded-3xl p-5 ring-2 ${allOk ? 'bg-good/10 ring-good' : 'bg-white ring-line'}`}>
                 <div className="flex items-center gap-2">
                   {allOk ? <Trophy className="text-good" size={22} /> : <CircleDashed size={22} className="text-muted" />}
                   <h2 className="font-display text-xl font-bold">{allOk ? 'Case solved. +100 XP' : `${checks.filter((x) => x.ok).length} of ${checks.length} checks pass`}</h2>

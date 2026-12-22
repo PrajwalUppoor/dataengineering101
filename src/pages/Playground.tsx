@@ -1,5 +1,5 @@
 import { Loader2, Play, RotateCcw } from 'lucide-react'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { ClusterPanel } from '../components/lab/ClusterPanel'
 import { CodeEditor } from '../components/lab/CodeEditor'
@@ -10,6 +10,7 @@ import { TwinView } from '../components/lab/TwinView'
 import { EXAMPLES } from '../lib/engine/examples'
 import { runScript, type RunResult } from '../lib/engine/runner'
 import { DEFAULT_CLUSTER, type ClusterConfig } from '../lib/engine/twin'
+import { reveal } from '../lib/reveal'
 
 const KEY = 'de101-playground'
 
@@ -20,6 +21,8 @@ export default function Playground() {
   const [cfg, setCfg] = useState<ClusterConfig>(incoming?.cluster ?? DEFAULT_CLUSTER)
   const [res, setRes] = useState<RunResult | null>(null)
   const [busy, setBusy] = useState(false)
+
+  const consoleRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     localStorage.setItem(KEY, code)
@@ -36,6 +39,12 @@ export default function Playground() {
     },
     [code, cfg],
   )
+
+  // Run by the learner: the output is usually below the editor, so bring it into view
+  const runAndShow = () => {
+    run()
+    reveal(consoleRef.current)
+  }
 
   // re-simulate when the cluster changes after a run
   useEffect(() => {
@@ -82,7 +91,7 @@ export default function Playground() {
           <button className="btn btn-ghost" onClick={() => { setCode(EXAMPLES[0].code); setRes(null) }}>
             <RotateCcw size={15} /> Reset
           </button>
-          <button className="btn btn-primary !px-5" onClick={() => run()} disabled={busy}>
+          <button className="btn btn-primary !px-5" onClick={runAndShow} disabled={busy}>
             {busy ? <Loader2 size={16} className="animate-spin" /> : <Play size={16} />} Run <kbd className="ml-1 text-xs opacity-60">Ctrl ↵</kbd>
           </button>
         </div>
@@ -90,8 +99,8 @@ export default function Playground() {
 
       <div className="mt-5 grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_19rem]">
         <div className="grid min-w-0 grid-cols-1 gap-4 2xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-          <CodeEditor value={code} onChange={setCode} onRun={() => run()} errorLine={res?.error?.line} height="min(28rem, 70vh)" />
-          <Console output={res?.output ?? []} ran={!!res} height="min(22rem, 60vh)" />
+          <CodeEditor value={code} onChange={setCode} onRun={runAndShow} errorLine={res?.error?.line} height="min(28rem, 70vh)" />
+          <Console ref={consoleRef} output={res?.output ?? []} ran={!!res} height="min(22rem, 60vh)" />
         </div>
         <aside className="min-w-0 space-y-4">
           <ClusterPanel cfg={cfg} onChange={setCfg} />
