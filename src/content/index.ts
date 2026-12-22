@@ -5,10 +5,10 @@ import { m11_17 } from './m11-17'
 import { m18_25 } from './m18-25'
 import { enrich } from './enrich'
 import { research } from './research'
-import { addMore } from './more'
+import { addMore, addReels } from './more'
 import { MORE } from './practice'
 
-export const modules: Module[] = addMore([...enrich([...m01_05, ...m06_10, ...m11_17, ...m18_25]), ...research], MORE).sort((a, b) => a.num - b.num)
+export const modules: Module[] = addReels(addMore([...enrich([...m01_05, ...m06_10, ...m11_17, ...m18_25]), ...research], MORE)).sort((a, b) => a.num - b.num)
 
 /** Lessons built from the cited research notes rather than the course PDFs. */
 export const isResearch = (m: Module) => m.books !== undefined

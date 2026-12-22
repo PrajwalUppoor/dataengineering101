@@ -68,6 +68,8 @@ function Reel({ r, index, active, onDone, saved }: { r: ReelItem; index: number;
   }, [active, shown, paused, r.lines.length])
 
   const words = r.hook.split(' ')
+  // wordy reels use smaller type, sized by height too: a reel cannot scroll
+  const dense = r.hook.length + r.lines.join(' ').length > 200
   return (
     <section className="relative flex h-dvh snap-start snap-always items-center justify-center overflow-hidden" aria-label={`Reel ${index + 1}: ${r.hook}`} aria-current={active ? 'true' : undefined}>
       <div className="absolute inset-0" style={{ background: `radial-gradient(120% 80% at 20% 0%, ${r.color}55 0%, transparent 55%), radial-gradient(90% 70% at 100% 100%, ${pcolor(r.num)}40 0%, transparent 60%), #10132b` }} />
@@ -82,7 +84,7 @@ function Reel({ r, index, active, onDone, saved }: { r: ReelItem; index: number;
       </div>
 
       <button
-        className="relative z-10 flex h-full w-full max-w-xl flex-col justify-center px-7 text-left sm:px-10"
+        className="relative z-10 flex h-full w-full max-w-xl flex-col justify-center px-7 pb-32 pt-20 text-left sm:px-10"
         onClick={() => setPaused((p) => !p)}
         aria-label={paused ? 'Resume reel' : 'Pause reel'}
       >
@@ -90,14 +92,14 @@ function Reel({ r, index, active, onDone, saved }: { r: ReelItem; index: number;
           <span className="h-2.5 w-2.5 rounded-[3px]" style={{ background: r.color }} />
           Lesson {r.num}: {r.title}
         </div>
-        <h2 className="font-display text-[clamp(2.4rem,8vw,4.2rem)] font-extrabold leading-[0.98] text-white">
+        <h2 className={`font-display font-extrabold leading-[0.98] text-white ${dense ? 'text-[clamp(1.6rem,min(7vw,5.5vh),3rem)]' : 'text-[clamp(2rem,min(8vw,9vh),4.2rem)]'}`}>
           {words.map((w, i) => (
             <motion.span key={`${active}-${i}`} className="mr-[0.25em] inline-block" initial={{ y: 40, opacity: 0, rotate: 4 }} animate={active ? { y: 0, opacity: 1, rotate: 0 } : { opacity: 0.3 }} transition={{ delay: 0.08 * i, type: 'spring', stiffness: 260, damping: 20 }}>
               {w}
             </motion.span>
           ))}
         </h2>
-        <ul className="mt-8 space-y-3">
+        <ul className={dense ? 'mt-4 space-y-2' : 'mt-8 space-y-3'}>
           <AnimatePresence>
             {r.lines.slice(0, active ? shown : 0).map((l, i) => (
               <motion.li
@@ -105,7 +107,7 @@ function Reel({ r, index, active, onDone, saved }: { r: ReelItem; index: number;
                 initial={{ opacity: 0, x: -24, filter: 'blur(6px)' }}
                 animate={{ opacity: i === shown - 1 ? 1 : 0.55, x: 0, filter: 'blur(0px)' }}
                 transition={{ type: 'spring', stiffness: 200, damping: 22 }}
-                className="flex gap-3 text-[clamp(1.05rem,3.4vw,1.35rem)] leading-snug text-white"
+                className={`flex gap-3 leading-snug text-white ${dense ? 'text-[clamp(0.9rem,min(3.4vw,2.5vh),1.2rem)]' : 'text-[clamp(1.05rem,min(3.4vw,3vh),1.35rem)]'}`}
               >
                 <span className="mt-[0.45em] h-2 w-2 shrink-0 rounded-[2px]" style={{ background: pcolor(i + r.num) }} />
                 {l}

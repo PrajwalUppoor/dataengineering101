@@ -8,3 +8,10 @@ describe('coverage', () => {
     expect(gaps(m).map((g) => `${g.heading}: ${g.missing.join(' ')}`)).toEqual([])
   })
 })
+
+describe('reels fit on one screen', () => {
+  it('no reel carries more text than a laptop-height screen can show', () => {
+    const long = modules.flatMap((m) => m.reels.filter((r) => r.lines.join(' ').length > 360).map((r) => `${m.num} ${r.hook}: ${r.lines.join(' ').length}`))
+    expect(long).toEqual([])
+  })
+})

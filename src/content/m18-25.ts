@@ -23,7 +23,7 @@ export const m18_25: Module[] = [
       {
         heading: 'Salting',
         viz: 'aqe',
-        points: ['Salting is a technique to fix data skew by artificially spreading a hot key across multiple partitions.'],
+        points: ['Salting is a technique to fix data skew by artificially spreading a hot key across multiple partitions.', 'we need to write a logic to combine the result for each key'],
       },
       {
         heading: 'What AQE does at runtime',

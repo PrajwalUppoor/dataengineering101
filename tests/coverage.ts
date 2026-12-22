@@ -1,5 +1,6 @@
 import type { Module, Section } from '../src/content/types'
 import { MORE } from '../src/content/practice'
+import { covers } from '../src/content/more'
 
 const tokens = (s: string) => new Set<string>(s.toLowerCase().match(/[a-z0-9_]{4,}/g) ?? [])
 
@@ -27,6 +28,7 @@ export function gaps(m: Module) {
     const missing = [
       !(added?.c?.length || cards.has(i)) && 'card',
       !(added?.q?.length || quiz.has(i)) && 'quiz',
+      !m.reels.some((r) => covers(s, r)) && 'reel',
       !(s.viz || s.exercise || s.lab || s.pylab) && 'activity',
     ].filter((x): x is string => !!x)
     return missing.length ? [{ i, heading: s.heading, section: s, missing }] : []
