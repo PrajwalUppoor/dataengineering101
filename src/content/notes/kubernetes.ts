@@ -131,6 +131,18 @@ for i in range(completions):
         'Operators (custom controllers) manage complex stateful apps declaratively, and expose metrics.',
       ],
     },
+    {
+      "heading": "Running the data stack on Kubernetes",
+      "cite": "BDK ch8 §Deploying Spark on Kubernetes",
+      "points": [
+        "Helm charts package installs with defaults.",
+        "Operators (custom controllers) manage complex stateful apps declaratively, and expose metrics.",
+        "Spark through an operator.",
+        "Airflow through its Helm chart, using the KubernetesExecutor",
+        "Kafka through an operator.",
+        "Controller and Operator, Sidecar, Init Container, Singleton Service (one active leader), Stateful Service."
+      ]
+    },
   ],
   flashcards: [
     { front: 'What happens when a container goes over its CPU limit? Its memory limit?', back: 'CPU is compressible. Over-use is throttled. Memory is incompressible. Over the limit, the container is killed' },

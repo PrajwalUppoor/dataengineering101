@@ -1,4 +1,4 @@
-import { Boxes, FlaskConical, Hammer, Briefcase, TerminalSquare } from 'lucide-react'
+import { Boxes, FlaskConical, Hammer, Briefcase, TerminalSquare, Code2 } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 
@@ -7,6 +7,7 @@ const TABS = [
   { to: '/lab/playground', label: 'Playground', icon: TerminalSquare },
   { to: '/lab/builder', label: 'Scenario builder', icon: Hammer },
   { to: '/lab/cases', label: 'Case studies', icon: Briefcase },
+  { to: '/lab/code', label: 'Code labs', icon: Code2 },
   { to: '/lab/concepts', label: 'Concept simulators', icon: FlaskConical },
 ]
 

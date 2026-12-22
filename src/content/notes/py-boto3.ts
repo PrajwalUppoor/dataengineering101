@@ -189,6 +189,19 @@ print(sorted(sent), "resent:", sorted(i for i, n in attempts.items() if n > 1))`
         'Let botocore handle low-level throttling and 5xx errors.',
       ],
     },
+    {
+      "heading": "Glue Data Catalog and Python shell jobs",
+      "cite": "GLUE-PYSHELL §Limitations",
+      "points": [
+        "Crawlers scan data stores and create or update tables (schemas) in the Glue Data Catalog.",
+        "ETL jobs then use those catalog tables as sources and targets.",
+        "Python shell jobs run plain Python 3 scripts with no Spark, suited to light tasks such as calling APIs, running SQL or moving small files.",
+        "Limitations: no job bookmarks",
+        "start_crawler and get_crawler (poll State until READY)",
+        "job arguments use a -- prefix",
+        "Catalog reads such as get_tables are paginated."
+      ]
+    },
   ],
   flashcards: [
     { front: 'Clients or resources for new code?', back: 'Default to clients in new code.' },

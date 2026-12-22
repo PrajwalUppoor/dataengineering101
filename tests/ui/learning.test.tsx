@@ -10,6 +10,8 @@ import { renderAt, useFreshState } from './helpers'
 
 useFreshState()
 
+const deck6 = modules.find((m) => m.num === 6)!.flashcards.length
+
 describe('flashcards', () => {
   it('flips a card, records "got it" and moves on', async () => {
     const { user } = renderAt('/flashcards')
@@ -27,7 +29,7 @@ describe('flashcards', () => {
 
   it('keyboard: space flips, 1 = again, 2 = got it', async () => {
     renderAt('/flashcards?m=6')
-    expect(screen.getByText('1 / 6')).toBeTruthy()
+    expect(screen.getByText(`1 / ${deck6}`)).toBeTruthy()
     fireEvent.keyDown(window, { key: ' ' })
     expect(screen.getByRole('button', { name: /^Answer:/ })).toBeTruthy()
     fireEvent.keyDown(window, { key: '1' })
@@ -38,11 +40,11 @@ describe('flashcards', () => {
   })
 
   it('shows an empty state when nothing is due, and can review every card', async () => {
-    for (let i = 0; i < 6; i++) progress.reviewCard(`6-${i}`, true)
+    for (let i = 0; i < deck6; i++) progress.reviewCard(`6-${i}`, true)
     const { user } = renderAt('/flashcards?m=6')
     expect(screen.getByText('Nothing due here')).toBeTruthy()
     await user.click(screen.getByRole('button', { name: /Review every card/ }))
-    expect(screen.getByText(/^1 \/ 6$/)).toBeTruthy()
+    expect(screen.getByText(`1 / ${deck6}`)).toBeTruthy()
   })
 
   it('finishing a deck shows the summary and a link to the quiz', async () => {
@@ -78,7 +80,8 @@ describe('quiz', () => {
       const pick = i === 0 ? q.options[q.answer] : q.options[(q.answer + 1) % q.options.length]
       await user.click(screen.getByRole('button', { name: new RegExp(pick.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) }))
       expect(screen.getByText(i === 0 ? 'Correct.' : 'Not quite.')).toBeTruthy()
-      expect(screen.getByText(q.evidence)).toBeTruthy()
+      // the evidence can be the same sentence as the correct option
+      expect(screen.getAllByText(q.evidence).length).toBeGreaterThan(0)
       await user.click(screen.getByRole('button', { name: i + 1 < m.quiz.length ? /Next question/ : /See results/ }))
     }
     expect(screen.getByText(`1/${m.quiz.length}`)).toBeTruthy()
@@ -93,7 +96,7 @@ describe('quiz', () => {
     fireEvent.keyDown(window, { key: '1' })
     expect(screen.getByText(/Correct\.|Not quite\./)).toBeTruthy()
     fireEvent.keyDown(window, { key: 'Enter' })
-    expect(screen.getByText('Question 2 of 2')).toBeTruthy()
+    expect(screen.getByText(`Question 2 of ${moduleBySlug('docker')!.quiz.length}`)).toBeTruthy()
   })
 
   it('a mixed quiz has 10 questions', async () => {

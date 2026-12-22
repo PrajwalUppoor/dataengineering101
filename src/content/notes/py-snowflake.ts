@@ -151,6 +151,16 @@ print(rows)`,
         'Tag each pipeline run so its costs can be attributed in QUERY_HISTORY.',
       ],
     },
+    {
+      "heading": "SQLAlchemy Core",
+      "cite": "SF-SQLA",
+      "points": [
+        "snowflake-sqlalchemy provides a snowflake:// dialect.",
+        "the engine pools connections (QueuePool by default, verified) and engine.dispose() closes them.",
+        "Use SQLAlchemy Core (text() with named binds, insert()) for portable SQL",
+        "snowflake-sqlalchemy 2.1 requires connector ≥ 5.1 (found while installing)."
+      ]
+    },
   ],
   flashcards: [
     { front: 'What does write_pandas do under the hood?', back: 'write_pandas writes the DataFrame to Parquet files, PUTs them to a temporary stage, then runs COPY INTO the table.' },

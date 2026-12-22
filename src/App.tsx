@@ -23,7 +23,8 @@ export default function App() {
         <Route path="/learn/:slug" element={<Lesson />} />
         <Route path="/flashcards" element={<Flashcards />} />
         <Route path="/lab" element={<LabHub />} />
-        <Route path="/lab/concepts" element={<LabConcepts />} />
+        <Route path="/lab/concepts" element={<LabConcepts key="concepts" />} />
+        <Route path="/lab/code" element={<LabConcepts key="code" code />} />
         <Route path="/lab/playground" element={<Playground />} />
         <Route path="/lab/builder" element={<Builder />} />
         <Route path="/lab/cases" element={<CaseList />} />

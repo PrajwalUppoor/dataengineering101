@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, Briefcase, Check, Cpu, FlaskConical, Hammer, Server, TerminalSquare } from 'lucide-react'
+import { ArrowRight, Briefcase, Check, Cpu, FlaskConical, Hammer, Server, TerminalSquare, Code2 } from 'lucide-react'
 import { Navigate, Link, useSearchParams } from 'react-router-dom'
 import { LabNav } from '../components/lab/LabNav'
 import { pcolor } from '../components/ui'
@@ -51,6 +51,7 @@ export default function LabHub() {
     { to: '/lab/playground', icon: TerminalSquare, title: 'Playground', text: 'Write PySpark, run it on sample data and watch the digital twin turn it into jobs, stages and tasks.', color: 'var(--color-p1)' },
     { to: '/lab/builder', icon: Hammer, title: 'Scenario builder', text: 'Snap steps together (read, filter, join, aggregate, write), size the cluster, and see what each choice costs.', color: 'var(--color-p2)' },
     { to: '/lab/cases', icon: Briefcase, title: 'Case studies', text: `${CASES.length} real-world problems with automatic checks. ${solved ? `${solved} solved so far.` : 'Solve them with what you learned.'}`, color: 'var(--color-p4)' },
+    { to: '/lab/code', icon: Code2, title: 'SQL and Python labs', text: 'Real DuckDB and Python exercises from the lessons, checked as you run them.', color: 'var(--color-p5)' },
     { to: '/lab/concepts', icon: FlaskConical, title: 'Concept simulators', text: `${Object.keys(VIZ).length} focused simulators, one per idea in the lessons.`, color: 'var(--color-p3)' },
   ]
   return (

@@ -40,7 +40,7 @@ function audit(where: string) {
   expect(problems, where).toEqual([])
 }
 
-const routes = ['/', '/learn', '/flashcards', '/quiz', '/quiz/rdd', '/reels', '/lab', '/lab/playground', '/lab/builder', '/lab/cases', `/lab/cases/${CASES[0].id}`, '/lab/concepts', '/nope']
+const routes = ['/', '/learn', '/flashcards', '/quiz', '/quiz/rdd', '/reels', '/lab', '/lab/playground', '/lab/builder', '/lab/cases', `/lab/cases/${CASES[0].id}`, '/lab/concepts', '/lab/code', '/nope']
 
 describe('every page', () => {
   it.each(routes)('%s', (path) => {

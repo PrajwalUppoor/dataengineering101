@@ -122,6 +122,32 @@ export const kafka: Module = {
           ],
         },
       },
+    {
+      "heading": "Cluster metadata: ZooKeeper to KRaft",
+      "cite": "KTDG ch6 §KRaft",
+      "points": [
+        "Kafka replaced ZooKeeper with KRaft, a Raft-based controller quorum.",
+        "ZooKeeper-era metadata could become inconsistent between the controller, brokers and ZooKeeper.",
+        "Controller restarts were also slow on large clusters.",
+        "ZooKeeper support is removed in Kafka 4.",
+        "Upgrade to the last ZooKeeper-capable version.",
+        "Migrate to a dedicated KRaft controller cluster."
+      ]
+    },
+    {
+      "heading": "Pipelines and governance",
+      "cite": "KTDG ch9 §Kafka Connect",
+      "points": [
+        "Runs source and sink connectors with workers, converters and managed offsets.",
+        "CDC from database transaction logs (e.g. Debezium) is more accurate and efficient than JDBC polling on timestamps or incrementing keys.",
+        "Sink connectors can send bad records to a dead letter queue topic via errors.tolerance.",
+        "Backward: new consumers can read old data. Upgrade consumers first.",
+        "Forward: old consumers can read new data.",
+        "A schema registry stores the versions and enforces the chosen level.",
+        "TLS in transit, SASL authentication, ACL authorization.",
+        "Quotas protect the cluster from overload."
+      ]
+    },
     ],
     flashcards: [
       { front: 'Where is ordering guaranteed in Kafka?', back: 'Order is guaranteed only within a partition.' },
