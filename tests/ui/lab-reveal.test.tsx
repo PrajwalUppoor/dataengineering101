@@ -46,8 +46,11 @@ describe('running code reveals the result', () => {
     const { user } = renderAt('/lab/cases/top-states')
     await user.click(screen.getByRole('button', { name: /^Run/ }))
     await waitFor(() => expect(scrolled).toContain(log()))
+    // the buttons stay disabled until the run finishes, and a click before that is ignored
+    const check = screen.getByRole('button', { name: 'Check my solution' }) as HTMLButtonElement
+    await waitFor(() => expect(check.disabled).toBe(false))
     scrolled = []
-    await user.click(screen.getByRole('button', { name: 'Check my solution' }))
+    await user.click(check)
     await waitFor(() => expect(scrolled.some((e) => /checks pass|Case solved/.test(e.textContent ?? ''))).toBe(true))
   })
 })
